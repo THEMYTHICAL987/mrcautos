@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>MRC Auto | Admin operations</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#27231f;background:#f6f4f1;font-synthesis:none;--ink:#27231f;--muted:#716b63;--line:#e8e2da;--paper:#fff;--accent:#9b4f3f;--green:#206c50;--red:#9a392f}
+    *{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
+    header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,52px);background:var(--paper);border-bottom:1px solid var(--line)}
+    header h1{font-size:18px;margin:0}header small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+    .shell{max-width:1440px;margin:0 auto;padding:26px clamp(14px,3vw,40px) 64px}.login,.panel,.metric{background:var(--paper);border:1px solid var(--line);border-radius:14px}
+    .login{max-width:480px;margin:8vh auto;padding:28px}.login h2{margin:0 0 8px}.login p,.muted{color:var(--muted);line-height:1.5}
+    label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid #d8d0c7;border-radius:8px;background:white;color:var(--ink);padding:10px 11px;min-height:40px}
+    input[type=checkbox]{width:auto;min-height:0;accent-color:var(--accent)}button{border:0;border-radius:8px;background:var(--ink);color:#fff;padding:10px 14px;font-weight:650}button.secondary{background:#eee9e3;color:var(--ink)}button.accent{background:var(--accent)}button.danger{background:var(--red)}button:disabled{opacity:.55;cursor:wait}
+    .login button{width:100%;margin-top:16px}.notice{margin:12px 0;padding:11px 13px;border-radius:8px;background:#f5efe6;color:#59452d}.notice.error{background:#f9e9e7;color:#812d25}.notice.ok{background:#e9f4ed;color:#235a40}
+    .hidden{display:none!important}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}.toolbar input[type=search]{flex:1;min-width:220px}.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:18px}.tabs button{border-radius:8px 8px 0 0;background:transparent;color:var(--muted)}.tabs button.active{background:var(--ink);color:#fff}
+    .metrics{display:grid;grid-template-columns:repeat(7,minmax(120px,1fr));gap:12px;margin:18px 0}.metric{padding:16px}.metric span{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:25px;margin-top:6px}
+    .panel{padding:16px;margin:16px 0}.panel h2{font-size:17px;margin:0 0 12px}.table-wrap{overflow:auto}.product-table,.orders-table{width:100%;border-collapse:collapse;min-width:940px}.product-table th,.product-table td,.orders-table th,.orders-table td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:13px}.product-table th,.orders-table th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}.product-name{min-width:180px;font-weight:650}.product-name small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.product-table input,.product-table select{min-width:84px;padding:8px}.product-table input[type=number]{width:104px}.product-table input[type=checkbox]{min-width:auto}.photo{width:54px;height:54px;object-fit:cover;border-radius:8px;background:#f0ede8}.photo-empty{width:54px;height:54px;border-radius:8px;background:#f0ede8;display:grid;place-items:center;color:#81796f;font-size:10px}.inline{display:flex;gap:6px;align-items:center}.inline input{width:78px!important}.row-actions{display:flex;flex-direction:column;gap:6px}.row-actions button{white-space:nowrap;padding:8px 10px;font-size:12px}.pagination{display:flex;justify-content:space-between;align-items:center;padding-top:14px;color:var(--muted)}
+    .candidate-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}.candidate{border:1px solid var(--line);border-radius:10px;padding:10px}.candidate img{width:100%;height:140px;object-fit:contain;background:#f6f4f1;border-radius:6px}.candidate p{font-size:12px;line-height:1.4;min-height:34px}.candidate button{width:100%;font-size:12px}
+    dialog{border:0;border-radius:14px;max-width:760px;width:calc(100% - 28px);max-height:85vh;padding:20px;box-shadow:0 20px 70px #0003}dialog::backdrop{background:#211e1bcc}.dialog-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.dialog-head h2{font-size:18px}
+    .status{display:inline-block;border-radius:999px;padding:4px 8px;background:#f2eee8;font-size:11px}.status.pending,.status.contacted{background:#fff2cc}.status.delivered,.status.completed,.status.closed{background:#e3f3e9}.status.cancelled,.status.failed{background:#fae6e4}.status.new,.status.sending{background:#e8f0fc}
+    .vehicle-table,.tracking-table{width:100%;border-collapse:collapse;min-width:1100px}.vehicle-table th,.vehicle-table td,.tracking-table th,.tracking-table td{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:12px}.vehicle-table th,.tracking-table th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.04em}.vehicle-title{min-width:170px;font-weight:650}.vehicle-title small,.tracking-table small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.vehicle-table input,.vehicle-table select,.tracking-table input,.tracking-table select,.tracking-table textarea{min-width:120px;padding:7px}.vehicle-table input[type=checkbox]{min-width:auto}.vehicle-form-grid,.tracking-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.vehicle-form-grid .wide,.tracking-form-grid .wide{grid-column:1/-1}.tracking-code{padding:12px;border:1px dashed #82964d;border-radius:8px;background:#f7faec;overflow-wrap:anywhere;font-family:ui-monospace,monospace}.tracking-history{max-width:230px;max-height:120px;overflow:auto}.tracking-history p{margin:4px 0}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+    .enquiry-table{width:100%;border-collapse:collapse;min-width:1000px}.enquiry-table th,.enquiry-table td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:12px}.enquiry-table th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.04em}.enquiry-message{min-width:220px;max-width:330px;white-space:pre-wrap;overflow-wrap:anywhere}.enquiry-table textarea,.enquiry-table select{min-width:130px;padding:7px}
+    .alert-table{width:100%;border-collapse:collapse;min-width:850px}.alert-table th,.alert-table td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:12px}.alert-table th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.04em}.alert-message{max-width:360px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}.alert-config{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:750px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.shell{padding-top:15px}.toolbar>*{width:100%}header{align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header><div><h1>MRC Auto <small>Marketplace operations</small></h1></div><a href="./" aria-label="Return to storefront">View storefront ↗</a></header>
+  <main class="shell">
+    <section id="login" class="login">
+      <h2>Admin sign in</h2>
+      <p>Use the private admin token configured in the backend. It stays in this browser tab only.</p>
+      <label for="apiBase">Backend API</label><input id="apiBase" type="url" value="https://tuavec.onrender.com/api" autocomplete="url">
+      <label for="adminToken">Admin token</label><input id="adminToken" type="password" autocomplete="current-password">
+      <button id="connectBtn" class="accent">Connect securely</button>
+      <div id="loginMessage" role="status" class="notice hidden"></div>
+    </section>
+
+    <section id="app" class="hidden">
+      <div class="toolbar"><div><strong>Operations overview</strong><div class="muted">Vehicle listings, manual order progress, and existing product operations</div></div><button id="refreshBtn" class="secondary">Refresh data</button><button id="logoutBtn" class="secondary">Sign out</button></div>
+      <div id="appMessage" role="status" class="notice hidden"></div>
+      <section id="metrics" class="metrics"></section>
+      <nav class="tabs" aria-label="Admin sections"><button class="active" data-tab="inventory">Beauty catalog</button><button data-tab="orders">Shop orders</button><button data-tab="vehicles">Vehicle listings</button><button data-tab="vehicleTracking">Vehicle tracking</button><button data-tab="enquiries">Enquiries</button><button data-tab="alerts">Alerts</button></nav>
+
+      <section id="inventoryTab">
+        <div class="panel">
+          <h2>Bulk stock update</h2>
+          <p class="muted">Upload a CSV with <code>sku,stock</code> columns. This updates matching SKUs only; unknown SKUs are reported and never create products.</p>
+          <div class="toolbar"><input id="stockFile" type="file" accept=".csv,text/csv"><button id="stockImportBtn" class="accent">Import stock CSV</button><a href="#" id="stockTemplate">Download template</a></div>
+        </div>
+        <div class="toolbar">
+          <input id="productSearch" type="search" placeholder="Search SKU, product, brand or category">
+          <label class="inline"><input id="missingImageOnly" type="checkbox"> Missing images</label>
+          <label class="inline"><input id="outOfStockOnly" type="checkbox"> Out of stock</label>
+          <button id="searchBtn" class="secondary">Search</button>
+        </div>
+        <div class="panel table-wrap">
+          <table class="product-table"><thead><tr><th>Image</th><th>Product</th><th>Stock</th><th>Base price (BDT)</th><th>Campaign</th><th>Featured</th><th>Actions</th></tr></thead><tbody id="productsBody"></tbody></table>
+          <div class="pagination"><span id="productsPageLabel"></span><div class="inline"><button id="previousPage" class="secondary">Previous</button><button id="nextPage" class="secondary">Next</button></div></div>
+        </div>
+      </section>
+
+      <section id="ordersTab" class="hidden">
+        <div class="toolbar"><select id="orderStatus"><option value="all">All statuses</option><option>pending</option><option>confirmed</option><option>shipped</option><option>delivered</option><option>completed</option><option>cancelled</option></select><button id="ordersSearchBtn" class="secondary">Load orders</button></div>
+        <div class="panel table-wrap"><table class="orders-table"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status / action</th></tr></thead><tbody id="ordersBody"></tbody></table></div>
+      </section>
+
+      <section id="vehiclesTab" class="hidden">
+        <div class="toolbar"><input id="vehicleSearch" type="search" placeholder="Search make, model, or seller"><select id="vehiclePublicationFilter"><option value="all">All publication statuses</option><option value="draft">Draft</option><option value="pending_review">Pending review</option><option value="published">Published</option><option value="rejected">Rejected</option></select><button id="vehicleSearchBtn" class="secondary">Search</button><button id="addVehicleBtn" class="accent">Add vehicle</button></div>
+        <p class="muted">Only published listings with a confirmed fixed total and written price scope appear publicly. Changing availability records the date you confirm it with the supplier. To refresh the confirmation without changing the status, check “Supplier confirmed today” after verifying. Drafts and older listings need their price scope reviewed before they can appear in the public catalog.</p>
+        <div class="panel table-wrap"><table class="vehicle-table"><thead><tr><th>Vehicle</th><th>Price (BDT)</th><th>Availability</th><th>Publication</th><th>Featured</th><th>Actions</th></tr></thead><tbody id="vehicleBody"></tbody></table><div class="pagination"><span id="vehicleCount"></span></div></div>
+      </section>
+
+      <section id="vehicleTrackingTab" class="hidden">
+        <div class="panel">
+          <h2>Create a vehicle order tracking record</h2>
+          <p class="muted">Use this for an order agreed outside this site. No payment or supplier connection is made. Record the customer’s requirements, then assign the supplier or factory yourself after checking the criteria; no AI or external supplier system makes this decision. The access code is shown once; send it to the customer yourself. Admin email alerts are recorded for progress changes when SMTP is configured.</p>
+          <form id="vehicleOrderForm" class="tracking-form-grid">
+            <div><label for="trackCustomerName">Customer name</label><input id="trackCustomerName" maxlength="200" required></div>
+            <div><label for="trackCustomerContact">Customer contact (private)</label><input id="trackCustomerContact" maxlength="200" placeholder="Email or phone, optional"></div>
+            <div><label for="trackVehicleName">Vehicle</label><input id="trackVehicleName" maxlength="300" required placeholder="Make, model and trim"></div>
+            <div><label for="trackSupplier">Assigned supplier / factory (private)</label><input id="trackSupplier" maxlength="200" required></div>
+            <div><label for="trackSupplyType">Supplier channel</label><select id="trackSupplyType" required></select></div>
+            <div><label for="trackFixedPrice">Agreed fixed total (BDT)</label><input id="trackFixedPrice" type="number" min="1" step="1" required></div>
+            <div><label for="trackInitialStatus">Starting status</label><select id="trackInitialStatus" required></select></div>
+            <div><label for="trackEstimatedDelivery">Estimated delivery (optional)</label><input id="trackEstimatedDelivery" type="date"></div>
+            <div class="wide"><label for="trackRequirements">Customer vehicle requirements / checklist</label><textarea id="trackRequirements" maxlength="1500" rows="2" placeholder="Requested fuel type, range, steering side, body type, budget or sourcing criteria"></textarea></div>
+            <div class="wide"><label for="trackCustomization">Requested customizations / modifications</label><textarea id="trackCustomization" maxlength="1500" rows="2" placeholder="Changes to confirm with the assigned supplier"></textarea></div>
+            <div class="wide"><label for="trackInitialUpdate">Customer-visible update</label><textarea id="trackInitialUpdate" maxlength="1000" rows="2" placeholder="A short update the customer can see"></textarea></div>
+            <div class="wide"><label for="trackInternalNote">Private supplier/admin note</label><textarea id="trackInternalNote" maxlength="2000" rows="2" placeholder="Never shown on the customer tracking page"></textarea></div>
+            <div class="wide"><button class="accent" type="submit">Create tracking record</button></div>
+          </form>
+          <div id="trackingCodeResult" class="notice ok hidden" role="status"></div>
+        </div>
+        <div class="toolbar"><strong>Manual vehicle order updates</strong><input id="vehicleOrderSearch" type="search" placeholder="Search reference, customer, or vehicle"><button id="vehicleOrdersRefreshBtn" class="secondary">Search / refresh</button></div>
+        <div class="panel table-wrap"><table class="tracking-table"><thead><tr><th>Reference / customer</th><th>Vehicle / supplier assignment</th><th>Customer requirements / customization</th><th>Status</th><th>Customer update</th><th>Expected</th><th>Private note</th><th>History</th><th>Action</th></tr></thead><tbody id="vehicleOrdersBody"></tbody></table></div>
+      </section>
+      <section id="enquiriesTab" class="hidden">
+        <p class="muted">Customer submissions appear here for manual follow-up. Contact details and private notes are visible only to an authenticated admin; customers are not automatically emailed or messaged.</p>
+        <div class="toolbar"><input id="enquirySearch" type="search" placeholder="Search reference, customer, phone, or vehicle"><select id="enquiryStatus"><option value="all">All enquiry statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option></select><button id="enquirySearchBtn" class="secondary">Search / refresh</button></div>
+        <div class="panel table-wrap"><table class="enquiry-table"><thead><tr><th>Received</th><th>Reference</th><th>Customer contact</th><th>Vehicle / questions</th><th>Requested customization</th><th>Status</th><th>Private follow-up note</th><th>Action</th></tr></thead><tbody id="enquiriesBody"></tbody></table></div>
+      </section>
+      <section id="alertsTab" class="hidden">
+        <div class="panel">
+          <div class="alert-config"><div><h2>Admin email alerts</h2><p id="alertEmailStatus" class="muted">Checking notification setup…</p></div><div class="inline"><button id="testAlertBtn" class="accent">Send test alert</button><button id="refreshAlertsBtn" class="secondary">Refresh</button></div></div>
+          <p class="muted">Alerts cover new shop orders, vehicle enquiries, and manual vehicle-order progress. Failed email deliveries are kept here and can be retried. Vehicle chats opened through WhatsApp are not website orders.</p>
+        </div>
+        <div class="panel table-wrap"><table class="alert-table"><thead><tr><th>Received</th><th>Event</th><th>Reference</th><th>Details</th><th>Delivery</th><th>Attempts / error</th><th>Action</th></tr></thead><tbody id="alertsBody"></tbody></table></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="imageDialog"><div class="dialog-head"><h2 id="imageDialogTitle">Choose a product image</h2><button id="closeImageDialog" class="secondary">Close</button></div><p id="imageMessage" class="muted"></p><div id="imageCandidates" class="candidate-list"></div><div class="panel"><label for="manualImageUrl">Or set an image URL (HTTPS)</label><input id="manualImageUrl" type="url" placeholder="https://..."><button id="saveManualImage" class="accent">Save image URL</button></div></dialog>
+  <dialog id="detailsDialog">
+    <div class="dialog-head"><h2>Edit product details</h2><button id="closeDetailsDialog" type="button" class="secondary">Close</button></div>
+    <form id="detailsForm">
+      <input id="detailsProductId" type="hidden">
+      <label for="detailsTitle">Product name</label><input id="detailsTitle" maxlength="200" required>
+      <label for="detailsBrand">Brand</label><input id="detailsBrand" maxlength="200">
+      <label for="detailsCategory">Category</label><input id="detailsCategory" maxlength="200" required>
+      <label for="detailsSize">Size / volume</label><input id="detailsSize" maxlength="200">
+      <label for="detailsDescription">Description</label><textarea id="detailsDescription" maxlength="5000" rows="4"></textarea>
+      <button class="accent" type="submit">Save product details</button>
+    </form>
+  </dialog>
+  <dialog id="vehicleDialog">
+    <div class="dialog-head"><h2 id="vehicleDialogTitle">Add vehicle</h2><button id="closeVehicleDialog" type="button" class="secondary">Close</button></div>
+    <form id="vehicleForm">
+      <input id="vehicleId" type="hidden">
+      <div class="vehicle-form-grid">
+        <div><label for="vehicleMake">Make</label><input id="vehicleMake" maxlength="200" required></div>
+        <div><label for="vehicleModel">Model</label><input id="vehicleModel" maxlength="200" required></div>
+        <div><label for="vehicleTrim">Trim</label><input id="vehicleTrim" maxlength="200"></div>
+        <div><label for="vehicleYear">Year</label><input id="vehicleYear" type="number" min="1886" required></div>
+        <div><label for="vehiclePrice">Fixed total price (BDT)</label><input id="vehiclePrice" type="number" min="0" step="1"></div>
+        <div><label for="vehicleOriginalPrice">Original price (optional)</label><input id="vehicleOriginalPrice" type="number" min="0" step="1"></div>
+        <div class="wide"><label class="inline"><input id="vehiclePriceIsFixed" type="checkbox"> I have verified this is the fixed total to display</label></div>
+        <div class="wide"><label for="vehiclePricingNotes">Fixed price scope (what is included / excluded)</label><textarea id="vehiclePricingNotes" maxlength="1000" rows="2" placeholder="List the confirmed inclusions and exclusions for this total."></textarea></div>
+        <div><label for="vehicleAvailability">Availability</label><select id="vehicleAvailability" required></select></div>
+        <div><label for="vehiclePublication">Publication status</label><select id="vehiclePublication" required></select></div>
+        <div><label for="vehicleMileage">Mileage (km)</label><input id="vehicleMileage" type="number" min="0" step="1"></div>
+        <div><label for="vehiclePassengerCapacity">Passenger capacity</label><input id="vehiclePassengerCapacity" type="number" min="1" step="1"></div>
+        <div><label for="vehicleFuelType">Fuel type</label><input id="vehicleFuelType" maxlength="80"></div>
+        <div><label for="vehicleBatteryRange">Battery range (km)</label><input id="vehicleBatteryRange" type="number" min="0" max="3000" step="1"></div>
+        <div><label for="vehicleMotorPower">Motor power (kW)</label><input id="vehicleMotorPower" type="number" min="0" max="2000" step="0.1"></div>
+        <div><label for="vehicleSteeringSide">Steering side</label><select id="vehicleSteeringSide"><option value="">Not specified</option><option value="RHD">RHD · Right-hand drive</option><option value="LHD">LHD · Left-hand drive</option></select></div>
+        <div><label for="vehicleSupplyType">Availability source</label><select id="vehicleSupplyType"><option value="">Not specified</option><option value="factory_order">Factory order</option><option value="export_stock">Export stock</option><option value="local_stock">Local stock</option></select></div>
+        <div><label for="vehicleTransmission">Transmission</label><input id="vehicleTransmission" maxlength="80"></div>
+        <div><label for="vehicleBodyType">Body type</label><input id="vehicleBodyType" maxlength="80"></div>
+        <div><label for="vehicleCondition">Condition</label><select id="vehicleCondition"><option value="">Not specified</option><option>New</option><option>Used</option><option>Certified pre-owned</option></select></div>
+        <div><label for="vehicleSeller">Seller / dealer</label><input id="vehicleSeller" maxlength="200"></div>
+        <div><label for="vehicleLocation">Location</label><input id="vehicleLocation" maxlength="200"></div>
+        <div class="wide"><label for="vehicleImageUrls">Vehicle photo URLs (HTTPS, one per line; up to 12)</label><textarea id="vehicleImageUrls" rows="3" maxlength="24576" placeholder="https://..."></textarea></div>
+        <div class="wide"><label for="vehicleVideoUrl">Vehicle video URL (HTTPS hosted video)</label><input id="vehicleVideoUrl" type="url" maxlength="2048" placeholder="https://..."></div>
+        <div class="wide"><label for="vehicleFeatures">Features (one per line)</label><textarea id="vehicleFeatures" rows="3"></textarea></div>
+        <div class="wide"><label for="vehicleDescription">Description</label><textarea id="vehicleDescription" maxlength="5000" rows="4"></textarea></div>
+        <label class="inline"><input id="vehicleFeatured" type="checkbox"> Feature this listing</label>
+      </div>
+      <div class="dialog-actions"><button type="submit" class="accent">Save vehicle</button></div>
+    </form>
+  </dialog>
+
+  <script>
+    (() => {
+      const state = { api: '', token: '', page: 1, total: 0, products: [], vehicles: [], imageProductId: '' };
+      const $ = selector => document.querySelector(selector);
+      const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+      const money = value => `৳${Number(value || 0).toLocaleString('en-BD')}`;
+      const vehicleAvailabilities = [['in_stock', 'In stock'], ['reserved', 'Reserved'], ['available_by_request', 'Available by request'], ['sold', 'Sold']];
+      const vehiclePublications = [['draft', 'Draft'], ['pending_review', 'Pending review'], ['published', 'Published'], ['rejected', 'Rejected']];
+      const vehicleSupplyTypes = [['', 'Not specified'], ['factory_order', 'Factory order'], ['export_stock', 'Export stock'], ['local_stock', 'Local stock']];
+      const vehicleOrderStatuses = [
+        ['order_received', 'Order received / processed'], ['delivered_to_port', 'Delivered to port'],
+        ['on_the_way', 'On the way to you'], ['delivered', 'Delivered'], ['cancelled', 'Cancelled']
+      ];
+      const enquiryStatuses = [['new', 'New'], ['contacted', 'Contacted'], ['closed', 'Closed']];
+      const selectOptions = (items, selected) => items.map(([value, label]) => `<option value="${escapeHtml(value)}" ${value === selected ? 'selected' : ''}>${escapeHtml(label)}</option>`).join('');
+      const dateValue = value => {
+        if (!value) return '';
+        const date = new Date(value);
+        return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10);
+      };
+      const message = (target, text, kind = '') => {
+        target.textContent = text;
+        target.className = `notice${kind ? ` ${kind}` : ''}`;
+        target.classList.toggle('hidden', !text);
+      };
+      async function request(path, options = {}) {
+        const response = await fetch(`${state.api}${path}`, {
+          ...options,
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Token': state.token,
+            ...(options.headers || {})
+          }
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.message || `Request failed (${response.status})`);
+        return data;
+      }
+      function connect() {
+        state.api = $('#apiBase').value.trim().replace(/\/+$/, '');
+        state.token = $('#adminToken').value;
+        if (!/^https:\/\/[^/]+\/api$/.test(state.api) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/api$/.test(state.api)) {
+          message($('#loginMessage'), 'Enter a valid HTTPS backend API URL.', 'error');
+          state.token = '';
+          return;
+        }
+        $('#connectBtn').disabled = true;
+        request('/admin/dashboard').then(async () => {
+          $('#login').classList.add('hidden');
+          $('#app').classList.remove('hidden');
+          await refreshAll();
+        }).catch(error => {
+          state.token = '';
+          $('#adminToken').value = '';
+          message($('#loginMessage'), error.message, 'error');
+        }).finally(() => { $('#connectBtn').disabled = false; });
+      }
+      async function refreshAll() {
+        try {
+          const dashboard = await request('/admin/dashboard');
+          const metrics = dashboard.metrics;
+          $('#metrics').innerHTML = [
+            ['Products', metrics.products], ['Out of stock', metrics.outOfStock],
+            ['Missing images', metrics.missingImages], ['Active discounts', metrics.activeCampaigns],
+            ['Pending orders', metrics.orders.pending || 0], ['New vehicle enquiries', metrics.newVehicleEnquiries || 0],
+            ['Failed admin alerts', metrics.failedAdminAlerts || 0]
+          ].map(([label, value]) => `<article class="metric"><span>${escapeHtml(label)}</span><strong>${Number(value).toLocaleString()}</strong></article>`).join('');
+          await loadProducts();
+          if (!$('#ordersTab').classList.contains('hidden')) await loadOrders();
+          if (!$('#vehiclesTab').classList.contains('hidden')) await loadVehicles();
+          if (!$('#vehicleTrackingTab').classList.contains('hidden')) await loadVehicleOrders();
+          if (!$('#enquiriesTab').classList.contains('hidden')) await loadEnquiries();
+          if (!$('#alertsTab').classList.contains('hidden')) await loadAlerts();
+          message($('#appMessage'), '');
+        } catch (error) {
+          message($('#appMessage'), error.message, 'error');
+          if (/admin token|access is not configured/i.test(error.message)) signOut();
+        }
+      }
+      async function loadProducts() {
+        const params = new URLSearchParams({ page: String(state.page), limit: '50' });
+        if ($('#productSearch').value.trim()) params.set('search', $('#productSearch').value.trim());
+        if ($('#missingImageOnly').checked) params.set('missingImage', 'true');
+        if ($('#outOfStockOnly').checked) params.set('stock', 'out');
+        const data = await request(`/admin/products?${params}`);
+        state.products = data.products;
+        state.total = data.total;
+        renderProducts();
+      }
+      function renderProducts() {
+        $('#productsBody').innerHTML = state.products.map(product => {
+          const image = product.imageUrl || product.image;
+          const photo = image
+            ? `<img class="photo" src="${escapeHtml(image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+            : '<div class="photo-empty">No image</div>';
+          const percentage = product.campaignType === 'percentage';
+          return `<tr data-id="${escapeHtml(product._id)}">
+            <td>${photo}</td>
+            <td class="product-name">${escapeHtml(product.title || product.name)}<small>${escapeHtml(product.sku || 'No SKU')} · ${escapeHtml(product.brand || '')} · ${escapeHtml(product.category || '')}</small></td>
+            <td><input data-field="stock" type="number" min="0" max="1000000" step="1" value="${Number(product.stock || 0)}" aria-label="Stock"></td>
+            <td><input data-field="price" type="number" min="0" step="1" value="${Number(product.originalPrice ?? product.priceBDT ?? product.price ?? 0)}" aria-label="Base price in BDT"></td>
+            <td><select data-field="campaignType" aria-label="Campaign type"><option value="none" ${percentage ? '' : 'selected'}>No discount</option><option value="percentage" ${percentage ? 'selected' : ''}>% off</option></select><div class="inline" style="margin-top:5px"><input data-field="campaignValue" type="number" min="1" max="80" step="1" value="${percentage ? Number(product.campaignValue) : ''}" placeholder="%" aria-label="Discount percentage"></div></td>
+            <td><input data-field="featured" type="checkbox" ${product.featured ? 'checked' : ''} aria-label="Featured"></td>
+            <td><div class="row-actions"><button data-action="save" class="accent">Save changes</button><button data-action="details" class="secondary">Edit details</button><button data-action="image" class="secondary">${image ? 'Change image' : 'Find image'}</button></div></td>
+          </tr>`;
+        }).join('') || '<tr><td colspan="7" class="muted">No products matched your filters.</td></tr>';
+        const start = state.total ? (state.page - 1) * 50 + 1 : 0;
+        $('#productsPageLabel').textContent = `${start}–${Math.min(state.page * 50, state.total)} of ${state.total}`;
+        $('#previousPage').disabled = state.page <= 1;
+        $('#nextPage').disabled = state.page * 50 >= state.total;
+      }
+      async function saveProduct(row) {
+        const fields = {};
+        row.querySelectorAll('[data-field]').forEach(input => {
+          if (input.dataset.field === 'featured') fields.featured = input.checked;
+          else if (input.dataset.field === 'campaignType') fields.campaignType = input.value;
+          else if (input.dataset.field === 'campaignValue') fields.campaignValue = Number(input.value || 0);
+          else fields[input.dataset.field] = Number(input.value);
+        });
+        if (fields.campaignType === 'none') fields.campaignValue = 0;
+        const button = row.querySelector('[data-action="save"]');
+        button.disabled = true;
+        try {
+          await request(`/admin/products/${encodeURIComponent(row.dataset.id)}`, { method: 'PATCH', body: JSON.stringify(fields) });
+          message($('#appMessage'), 'Product, stock and campaign settings saved.', 'ok');
+          await Promise.all([loadProducts(), loadDashboardMetrics()]);
+        } catch (error) {
+          message($('#appMessage'), error.message, 'error');
+        } finally { button.disabled = false; }
+      }
+      async function loadDashboardMetrics() {
+        const data = await request('/admin/dashboard');
+        const metrics = data.metrics;
+        $('#metrics').innerHTML = [
+          ['Products', metrics.products], ['Out of stock', metrics.outOfStock],
+          ['Missing images', metrics.missingImages], ['Active discounts', metrics.activeCampaigns],
+          ['Pending orders', metrics.orders.pending || 0], ['New vehicle enquiries', metrics.newVehicleEnquiries || 0],
+          ['Failed admin alerts', metrics.failedAdminAlerts || 0]
+        ].map(([label, value]) => `<article class="metric"><span>${escapeHtml(label)}</span><strong>${Number(value).toLocaleString()}</strong></article>`).join('');
+      }
+      async function searchImages(product) {
+        state.imageProductId = product._id;
+        $('#imageDialogTitle').textContent = `${product.sku || ''} · ${product.title || product.name}`;
+        $('#imageMessage').textContent = 'Searching for large HTTPS product images. Review each result before saving.';
+        $('#imageCandidates').replaceChildren();
+        $('#manualImageUrl').value = product.imageUrl || product.image || '';
+        $('#imageDialog').showModal();
+        try {
+          const data = await request(`/admin/products/${encodeURIComponent(product._id)}/image-search`, { method: 'POST', body: '{}' });
+          $('#imageMessage').textContent = data.candidates.length ? `${data.candidates.length} image candidates. Verify the product and source before saving.` : 'No candidates returned. You can provide a verified HTTPS image URL below.';
+          $('#imageCandidates').innerHTML = data.candidates.map((candidate, index) => `<article class="candidate">
+            <img src="${escapeHtml(candidate.thumbnail || candidate.url)}" alt="" loading="lazy" referrerpolicy="no-referrer">
+            <p>${escapeHtml(candidate.title || 'Image result')} · ${candidate.width}×${candidate.height}</p>
+            <button data-candidate="${index}" class="secondary">Use this image</button>
+            <input type="hidden" value="${escapeHtml(candidate.url)}">
+          </article>`).join('');
+          $('#imageCandidates').querySelectorAll('[data-candidate]').forEach(button => button.addEventListener('click', async () => {
+            const url = button.parentElement.querySelector('input').value;
+            await saveImage(url);
+          }));
+        } catch (error) {
+          $('#imageMessage').textContent = error.message;
+        }
+      }
+      async function saveImage(url) {
+        try {
+          await request(`/admin/products/${encodeURIComponent(state.imageProductId)}`, { method: 'PATCH', body: JSON.stringify({ imageUrl: url }) });
+          $('#imageDialog').close();
+          message($('#appMessage'), 'Product image saved.', 'ok');
+          await Promise.all([loadProducts(), loadDashboardMetrics()]);
+        } catch (error) { $('#imageMessage').textContent = error.message; }
+      }
+      function editProductDetails(product) {
+        $('#detailsProductId').value = product._id;
+        $('#detailsTitle').value = product.title || product.name || '';
+        $('#detailsBrand').value = product.brand || '';
+        $('#detailsCategory').value = product.category || '';
+        $('#detailsSize').value = product.size || '';
+        $('#detailsDescription').value = product.description || '';
+        $('#detailsDialog').showModal();
+      }
+      async function saveProductDetails() {
+        const productId = $('#detailsProductId').value;
+        const payload = {
+          name: $('#detailsTitle').value.trim(),
+          title: $('#detailsTitle').value.trim(),
+          brand: $('#detailsBrand').value.trim(),
+          category: $('#detailsCategory').value.trim(),
+          size: $('#detailsSize').value.trim(),
+          description: $('#detailsDescription').value.trim()
+        };
+        try {
+          await request(`/admin/products/${encodeURIComponent(productId)}`, { method: 'PATCH', body: JSON.stringify(payload) });
+          $('#detailsDialog').close();
+          message($('#appMessage'), 'Product details saved.', 'ok');
+          await loadProducts();
+        } catch (error) { message($('#appMessage'), error.message, 'error'); }
+      }
+      async function loadVehicles() {
+        const params = new URLSearchParams({ limit: '100' });
+        if ($('#vehicleSearch').value.trim()) params.set('search', $('#vehicleSearch').value.trim());
+        if ($('#vehiclePublicationFilter').value !== 'all') params.set('publicationStatus', $('#vehiclePublicationFilter').value);
+        const data = await request(`/admin/vehicles?${params}`);
+        state.vehicles = data.vehicles;
+        $('#vehicleCount').textContent = `${data.total} vehicle listings`;
+        $('#vehicleBody').innerHTML = state.vehicles.map(vehicle => {
+          const name = [vehicle.make, vehicle.model, vehicle.trim].filter(Boolean).join(' ');
+          return `<tr data-id="${escapeHtml(vehicle._id)}">
+            <td class="vehicle-title">${escapeHtml(name)}<small>${escapeHtml(vehicle.year)} · ${escapeHtml(vehicle.seller || 'No seller set')}</small></td>
+            <td>${vehicle.priceIsFixed && vehicle.price > 0 ? `${money(vehicle.price)}<small>Fixed total</small>` : '<strong>Not fixed</strong><small>Hidden from public catalog</small>'}</td>
+            <td><select data-vehicle-field="availabilityStatus" aria-label="Availability for ${escapeHtml(name)}">${selectOptions(vehicleAvailabilities, vehicle.availabilityStatus)}</select><label class="inline"><input data-vehicle-field="confirmAvailability" type="checkbox"> Supplier confirmed today</label><small>Last confirmed: ${vehicle.availabilityConfirmedAt ? escapeHtml(new Date(vehicle.availabilityConfirmedAt).toLocaleDateString()) : 'not recorded'}</small></td>
+            <td><select data-vehicle-field="publicationStatus" aria-label="Publication status for ${escapeHtml(name)}">${selectOptions(vehiclePublications, vehicle.publicationStatus)}</select></td>
+            <td><input data-vehicle-field="featured" type="checkbox" ${vehicle.featured ? 'checked' : ''} aria-label="Featured ${escapeHtml(name)}"></td>
+            <td><div class="row-actions"><button data-vehicle-action="save" class="accent">Save status</button><button data-vehicle-action="edit" class="secondary">Edit details</button></div></td>
+          </tr>`;
+        }).join('') || '<tr><td colspan="6" class="muted">No vehicle listings found.</td></tr>';
+      }
+      async function saveVehicleStatus(row) {
+        const fields = {};
+        row.querySelectorAll('[data-vehicle-field]').forEach(input => {
+          fields[input.dataset.vehicleField] = input.type === 'checkbox' ? input.checked : input.value;
+        });
+        const button = row.querySelector('[data-vehicle-action="save"]');
+        button.disabled = true;
+        try {
+          await request(`/admin/vehicles/${encodeURIComponent(row.dataset.id)}`, { method: 'PATCH', body: JSON.stringify(fields) });
+          message($('#appMessage'), 'Vehicle availability and publication status saved.', 'ok');
+          await loadVehicles();
+        } catch (error) { message($('#appMessage'), error.message, 'error'); }
+        finally { button.disabled = false; }
+      }
+      function openVehicleDialog(vehicle) {
+        $('#vehicleForm').reset();
+        $('#vehicleId').value = vehicle?._id || '';
+        $('#vehicleDialogTitle').textContent = vehicle ? 'Edit vehicle listing' : 'Add vehicle listing';
+        $('#vehicleMake').value = vehicle?.make || '';
+        $('#vehicleModel').value = vehicle?.model || '';
+        $('#vehicleTrim').value = vehicle?.trim || '';
+        $('#vehicleYear').value = vehicle?.year || '';
+        $('#vehiclePrice').value = vehicle?.price ?? '';
+        $('#vehicleOriginalPrice').value = vehicle?.originalPrice ?? '';
+        $('#vehiclePriceIsFixed').checked = Boolean(vehicle?.priceIsFixed);
+        $('#vehiclePricingNotes').value = vehicle?.pricingNotes || '';
+        $('#vehicleAvailability').value = vehicle?.availabilityStatus || 'available_by_request';
+        $('#vehiclePublication').value = vehicle?.publicationStatus || 'draft';
+        $('#vehicleMileage').value = vehicle?.mileage ?? '';
+        $('#vehiclePassengerCapacity').value = vehicle?.passengerCapacity ?? '';
+        $('#vehicleFuelType').value = vehicle?.fuelType || '';
+        $('#vehicleBatteryRange').value = vehicle?.batteryRangeKm ?? '';
+        $('#vehicleMotorPower').value = vehicle?.motorPowerKw ?? '';
+        $('#vehicleSteeringSide').value = vehicle?.steeringSide || '';
+        $('#vehicleSupplyType').value = vehicle?.supplyType || '';
+        $('#vehicleTransmission').value = vehicle?.transmission || '';
+        $('#vehicleBodyType').value = vehicle?.bodyType || '';
+        $('#vehicleCondition').value = vehicle?.condition || '';
+        $('#vehicleSeller').value = vehicle?.seller || '';
+        $('#vehicleLocation').value = vehicle?.location || '';
+        $('#vehicleImageUrls').value = (vehicle?.images || [])
+          .map(image => typeof image === 'string' ? image : image.url)
+          .filter(Boolean)
+          .join('\n') || vehicle?.image || '';
+        $('#vehicleVideoUrl').value = vehicle?.videoUrl || '';
+        $('#vehicleFeatures').value = (vehicle?.features || []).join('\n');
+        $('#vehicleDescription').value = vehicle?.description || '';
+        $('#vehicleFeatured').checked = Boolean(vehicle?.featured);
+        $('#vehicleDialog').showModal();
+      }
+      async function saveVehicleForm(event) {
+        event.preventDefault();
+        const id = $('#vehicleId').value;
+        const payload = {
+          make: $('#vehicleMake').value.trim(),
+          model: $('#vehicleModel').value.trim(),
+          trim: $('#vehicleTrim').value.trim(),
+          year: $('#vehicleYear').value,
+          price: $('#vehiclePrice').value,
+          originalPrice: $('#vehicleOriginalPrice').value,
+          priceIsFixed: $('#vehiclePriceIsFixed').checked,
+          pricingNotes: $('#vehiclePricingNotes').value.trim(),
+          availabilityStatus: $('#vehicleAvailability').value,
+          publicationStatus: $('#vehiclePublication').value,
+          mileage: $('#vehicleMileage').value,
+          passengerCapacity: $('#vehiclePassengerCapacity').value,
+          fuelType: $('#vehicleFuelType').value.trim(),
+          batteryRangeKm: $('#vehicleBatteryRange').value,
+          motorPowerKw: $('#vehicleMotorPower').value,
+          steeringSide: $('#vehicleSteeringSide').value,
+          supplyType: $('#vehicleSupplyType').value,
+          transmission: $('#vehicleTransmission').value.trim(),
+          bodyType: $('#vehicleBodyType').value.trim(),
+          condition: $('#vehicleCondition').value,
+          seller: $('#vehicleSeller').value.trim(),
+          location: $('#vehicleLocation').value.trim(),
+          imageUrls: $('#vehicleImageUrls').value.split(/\r?\n/).map(url => url.trim()).filter(Boolean),
+          videoUrl: $('#vehicleVideoUrl').value.trim(),
+          features: $('#vehicleFeatures').value,
+          description: $('#vehicleDescription').value.trim(),
+          featured: $('#vehicleFeatured').checked
+        };
+        const submit = $('#vehicleForm').querySelector('[type="submit"]');
+        submit.disabled = true;
+        try {
+          await request(id ? `/admin/vehicles/${encodeURIComponent(id)}` : '/admin/vehicles', {
+            method: id ? 'PATCH' : 'POST',
+            body: JSON.stringify(payload)
+          });
+          $('#vehicleDialog').close();
+          message($('#appMessage'), id ? 'Vehicle listing updated.' : 'Vehicle listing created as a draft.', 'ok');
+          await loadVehicles();
+        } catch (error) { message($('#appMessage'), error.message, 'error'); }
+        finally { submit.disabled = false; }
+      }
+      async function loadVehicleOrders() {
+        const search = $('#vehicleOrderSearch').value.trim();
+        const params = new URLSearchParams();
+        if (search) params.set('search', search);
+        const data = await request(`/admin/vehicle-orders?${params}`);
+        $('#vehicleOrdersBody').innerHTML = data.orders.map(order => {
+          const history = (order.timeline || []).slice(-8).reverse().map(update =>
+            `<p><strong>${escapeHtml(update.status.replace(/_/g, ' '))}</strong> · ${escapeHtml(new Date(update.createdAt).toLocaleDateString())}<br>${escapeHtml(update.message || '')}</p>`
+          ).join('') || '<p class="muted">No updates yet.</p>';
+          return `<tr data-tracking-id="${escapeHtml(order._id)}">
+            <td><strong>${escapeHtml(order.reference)}</strong><small>${escapeHtml(order.customerName)}${order.customerContact ? ` · ${escapeHtml(order.customerContact)}` : ''}</small></td>
+            <td>${escapeHtml(order.vehicle)}<label><small>Assigned supplier / factory</small></label><input data-track-field="supplier" value="${escapeHtml(order.supplier || '')}" maxlength="200"><label><small>Supplier channel</small></label><select data-track-field="supplyType" aria-label="Supplier channel">${selectOptions(vehicleSupplyTypes, order.supplyType || '')}</select><label><small>Agreed fixed total</small></label><input data-track-field="fixedPrice" type="number" min="1" step="1" value="${order.fixedPrice ?? ''}" aria-label="Agreed fixed total"></td>
+            <td><label><small>Customer requirements</small></label><textarea data-track-field="customerRequirements" rows="2" maxlength="1500">${escapeHtml(order.customerRequirements || '')}</textarea><label><small>Customizations / modifications</small></label><textarea data-track-field="customization" rows="2" maxlength="1500">${escapeHtml(order.customization || '')}</textarea></td>
+            <td><select data-track-field="status" aria-label="Order status">${selectOptions(vehicleOrderStatuses, order.status)}</select></td>
+            <td><textarea data-track-field="customerUpdate" rows="3" maxlength="1000" aria-label="Customer-visible update">${escapeHtml(order.customerUpdate || '')}</textarea></td>
+            <td><input data-track-field="estimatedDelivery" type="date" value="${dateValue(order.estimatedDelivery)}" aria-label="Estimated delivery"></td>
+            <td><textarea data-track-field="internalNote" rows="3" maxlength="2000" aria-label="Private supplier note">${escapeHtml(order.internalNote || '')}</textarea></td>
+            <td><details class="tracking-history"><summary>${(order.timeline || []).length} updates</summary>${history}</details></td>
+            <td><button data-track-action="save" class="accent">Save update</button></td>
+          </tr>`;
+        }).join('') || '<tr><td colspan="9" class="muted">No manual vehicle orders yet.</td></tr>';
+      }
+      async function saveVehicleOrder(row) {
+        const fields = {};
+        row.querySelectorAll('[data-track-field]').forEach(input => { fields[input.dataset.trackField] = input.value; });
+        const button = row.querySelector('[data-track-action="save"]');
+        button.disabled = true;
+        try {
+          await request(`/admin/vehicle-orders/${encodeURIComponent(row.dataset.trackingId)}`, { method: 'PATCH', body: JSON.stringify(fields) });
+          message($('#appMessage'), 'Vehicle order progress saved. Customers can see it with their tracking code.', 'ok');
+          await loadVehicleOrders();
+        } catch (error) { message($('#appMessage'), error.message, 'error'); }
+        finally { button.disabled = false; }
+      }
+      async function loadEnquiries() {
+        const params = new URLSearchParams({ status: $('#enquiryStatus').value });
+        if ($('#enquirySearch').value.trim()) params.set('search', $('#enquirySearch').value.trim());
+        const data = await request(`/admin/enquiries?${params}`);
+        $('#enquiriesBody').innerHTML = data.enquiries.map(enquiry => `<tr data-enquiry-id="${escapeHtml(enquiry._id)}">
+          <td>${escapeHtml(new Date(enquiry.createdAt).toLocaleString())}</td>
+          <td><strong>${escapeHtml(enquiry.reference)}</strong></td>
+          <td>${escapeHtml(enquiry.customerName)}<small>${escapeHtml(enquiry.phone)}${enquiry.email ? `<br>${escapeHtml(enquiry.email)}` : ''}</small></td>
+          <td>${escapeHtml(enquiry.vehicleName)}<div class="enquiry-message">${escapeHtml(enquiry.message || 'No questions or extra requirements.')}</div></td>
+          <td class="enquiry-message">${escapeHtml(enquiry.customization || 'No customization requested.')}</td>
+          <td><select data-enquiry-field="status" aria-label="Enquiry status">${selectOptions(enquiryStatuses, enquiry.status)}</select></td>
+          <td><textarea data-enquiry-field="adminNote" rows="3" maxlength="2000" aria-label="Private follow-up note">${escapeHtml(enquiry.adminNote || '')}</textarea></td>
+          <td><button data-enquiry-action="save" class="accent">Save follow-up</button></td>
+        </tr>`).join('') || '<tr><td colspan="8" class="muted">No vehicle enquiries found.</td></tr>';
+      }
+      async function saveEnquiry(row) {
+        const fields = {};
+        row.querySelectorAll('[data-enquiry-field]').forEach(input => { fields[input.dataset.enquiryField] = input.value; });
+        const button = row.querySelector('[data-enquiry-action="save"]');
+        button.disabled = true;
+        try {
+          await request(`/admin/enquiries/${encodeURIComponent(row.dataset.enquiryId)}`, { method: 'PATCH', body: JSON.stringify(fields) });
+          message($('#appMessage'), 'Enquiry follow-up saved.', 'ok');
+          await Promise.all([loadEnquiries(), loadDashboardMetrics()]);
+        } catch (error) { message($('#appMessage'), error.message, 'error'); }
+        finally { button.disabled = false; }
+      }
+      async function loadAlerts() {
+        const [status, data] = await Promise.all([
+          request('/admin/alerts/status'),
+          request('/admin/alerts')
+        ]);
+        const email = status.email;
+        $('#alertEmailStatus').textContent = email.configured
+          ? `Email alerts configured for ${email.recipient} through SMTP. Send a test alert before relying on delivery.`
+          : 'Email alerts are not configured. Add the SMTP and admin alert variables to the backend host environment, then send a test alert.';
+        $('#alertsBody').innerHTML = data.alerts.map(alert => `<tr data-alert-id="${escapeHtml(alert._id)}">
+          <td>${escapeHtml(new Date(alert.createdAt).toLocaleString())}</td>
+          <td>${escapeHtml(alert.subject)}</td>
+          <td>${escapeHtml(alert.reference)}</td>
+          <td class="alert-message">${escapeHtml(alert.message)}</td>
+          <td><span class="status ${escapeHtml(alert.status)}">${escapeHtml(alert.status)}</span>${alert.deliveredAt ? `<small>${escapeHtml(new Date(alert.deliveredAt).toLocaleString())}</small>` : ''}</td>
+          <td>${Number(alert.attempts)}${alert.lastError ? `<small class="alert-message">${escapeHtml(alert.lastError)}</small>` : ''}</td>
+          <td>${['failed', 'pending'].includes(alert.status) ? '<button data-alert-action="retry" class="secondary">Retry</button>' : ''}</td>
+        </tr>`).join('') || '<tr><td colspan="7" class="muted">No admin alerts recorded yet.</td></tr>';
+      }
+      async function sendTestAlert() {
+        const button = $('#testAlertBtn');
+        button.disabled = true;
+        try {
+          const result = await request('/admin/alerts/test', { method: 'POST', body: '{}' });
+          message($('#appMessage'), result.message, 'ok');
+          await Promise.all([loadAlerts(), loadDashboardMetrics()]);
+        } catch (error) {
+          message($('#appMessage'), error.message, 'error');
+          await loadAlerts().catch(loadError => message($('#appMessage'), loadError.message, 'error'));
+        } finally { button.disabled = false; }
+      }
+      async function retryAlert(row) {
+        const button = row.querySelector('[data-alert-action="retry"]');
+        button.disabled = true;
+        try {
+          const result = await request(`/admin/alerts/${encodeURIComponent(row.dataset.alertId)}/retry`, { method: 'POST', body: '{}' });
+          message($('#appMessage'), result.message, 'ok');
+        } catch (error) {
+          message($('#appMessage'), error.message, 'error');
+        } finally {
+          await Promise.all([loadAlerts(), loadDashboardMetrics()]).catch(error => message($('#appMessage'), error.message, 'error'));
+        }
+      }
+      async function createVehicleOrder(event) {
+        event.preventDefault();
+        const button = $('#vehicleOrderForm').querySelector('[type="submit"]');
+        const payload = {
+          customerName: $('#trackCustomerName').value.trim(),
+          customerContact: $('#trackCustomerContact').value.trim(),
+          vehicle: $('#trackVehicleName').value.trim(),
+          supplier: $('#trackSupplier').value.trim(),
+          supplyType: $('#trackSupplyType').value,
+          fixedPrice: $('#trackFixedPrice').value,
+          customerRequirements: $('#trackRequirements').value.trim(),
+          customization: $('#trackCustomization').value.trim(),
+          status: $('#trackInitialStatus').value,
+          estimatedDelivery: $('#trackEstimatedDelivery').value,
+          customerUpdate: $('#trackInitialUpdate').value.trim(),
+          internalNote: $('#trackInternalNote').value.trim()
+        };
+        button.disabled = true;
+        try {
+          const data = await request('/admin/vehicle-orders', { method: 'POST', body: JSON.stringify(payload) });
+          $('#vehicleOrderForm').reset();
+          const result = $('#trackingCodeResult');
+          result.innerHTML = `Tracking record <strong>${escapeHtml(data.order.reference)}</strong> created. Give the customer this reference and access code. The access code is shown only once.<div class="tracking-code" id="newTrackingCode">${escapeHtml(data.trackingCode)}</div><button type="button" class="secondary" id="copyTrackingCode">Copy access code</button>`;
+          result.classList.remove('hidden');
+          $('#copyTrackingCode').addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(data.trackingCode);
+              message($('#appMessage'), 'Tracking access code copied.', 'ok');
+            } catch (_error) {
+              message($('#appMessage'), 'Clipboard access was unavailable. Copy the code shown above manually.', 'error');
+            }
+          });
+          message($('#appMessage'), 'Manual vehicle order tracking record created.', 'ok');
+          await loadVehicleOrders();
+        } catch (error) { message($('#appMessage'), error.message, 'error'); }
+        finally { button.disabled = false; }
+      }
+      async function loadOrders() {
+        const status = $('#orderStatus').value;
+        const data = await request(`/admin/orders?limit=50&status=${encodeURIComponent(status)}`);
+        $('#ordersBody').innerHTML = data.orders.map(order => {
+          const next = { pending: 'confirmed', confirmed: 'shipped', shipped: 'delivered', delivered: 'completed' }[order.status];
+          const hasBackorder = (order.items || []).some(item => item.backorder);
+          const action = next
+            ? `<button class="secondary" data-next="${next}">${next === 'completed' ? 'Complete & settle' : next === 'confirmed' && hasBackorder ? 'Confirm & reserve' : `Mark ${next}`}</button>`
+            : '';
+          const cancel = order.status === 'pending' ? '<button class="danger" data-cancel="true">Cancel order</button>' : '';
+          return `<tr data-id="${escapeHtml(order._id)}"><td>${escapeHtml(String(order._id).slice(-8))}<small class="muted"><br>${new Date(order.createdAt).toLocaleString()}</small></td>
+            <td>${escapeHtml(order.customer?.name)}<small class="muted"><br>${escapeHtml(order.customer?.phone)}</small></td>
+            <td>${(order.items || []).map(item => `${Number(item.quantity)} × ${escapeHtml(item.productId?.title || item.productId?.name || item.productId || 'Product')}${item.backorder ? '<small class="muted">Availability pending — record on-hand stock before confirming</small>' : ''}`).join('<br>')}</td>
+            <td>${money(order.total)}</td><td>${escapeHtml(order.paymentMethod)}</td>
+            <td><span class="status ${escapeHtml(order.status)}">${escapeHtml(order.status)}</span><div class="row-actions" style="margin-top:8px">${action}${cancel}</div></td></tr>`;
+        }).join('') || '<tr><td colspan="6" class="muted">No orders found.</td></tr>';
+        $('#ordersBody').querySelectorAll('tr[data-id]').forEach(row => {
+          row.querySelector('[data-next]')?.addEventListener('click', async event => {
+            const next = event.currentTarget.dataset.next;
+            const endpoint = next === 'completed' ? `/orders/${row.dataset.id}/complete` : `/admin/orders/${row.dataset.id}/status`;
+            const method = next === 'completed' ? 'POST' : 'PATCH';
+            try {
+              await request(endpoint, { method, body: JSON.stringify({ status: next }) });
+              message($('#appMessage'), `Order updated to ${next}.`, 'ok');
+              await Promise.all([loadOrders(), loadDashboardMetrics()]);
+            } catch (error) { message($('#appMessage'), error.message, 'error'); }
+          });
+          row.querySelector('[data-cancel]')?.addEventListener('click', async () => {
+            if (!confirm('Cancel this pending order and release its reserved stock?')) return;
+            try {
+              await request(`/orders/${row.dataset.id}/cancel`, { method: 'POST', body: '{}' });
+              message($('#appMessage'), 'Order cancelled and reserved stock released.', 'ok');
+              await Promise.all([loadOrders(), loadDashboardMetrics()]);
+            } catch (error) { message($('#appMessage'), error.message, 'error'); }
+          });
+        });
+      }
+      async function importStock() {
+        const file = $('#stockFile').files[0];
+        if (!file) return message($('#appMessage'), 'Choose a CSV file first.', 'error');
+        const text = await file.text();
+        const rows = text.split(/\r?\n/).filter(Boolean).map((line, index) => {
+          const cells = line.split(',').map(cell => cell.trim().replace(/^"|"$/g, ''));
+          if (index === 0 && cells[0].toLowerCase() === 'sku') return null;
+          if (cells.length !== 2) throw new Error(`Invalid CSV row ${index + 1}; expected SKU,stock.`);
+          return { sku: cells[0], stock: Number(cells[1]) };
+        }).filter(Boolean);
+        try {
+          const data = await request('/admin/inventory/import', { method: 'POST', body: JSON.stringify({ rows }) });
+          message($('#appMessage'), `Updated ${data.updated} products.${data.unknownSkus.length ? ` Unknown SKUs: ${data.unknownSkus.join(', ')}` : ''}`, data.unknownSkus.length ? '' : 'ok');
+          await Promise.all([loadProducts(), loadDashboardMetrics()]);
+        } catch (error) { message($('#appMessage'), error.message, 'error'); }
+      }
+      function signOut() {
+        state.token = '';
+        $('#adminToken').value = '';
+        $('#app').classList.add('hidden');
+        $('#login').classList.remove('hidden');
+      }
+
+      $('#vehicleAvailability').innerHTML = selectOptions(vehicleAvailabilities, 'available_by_request');
+      $('#vehiclePublication').innerHTML = selectOptions(vehiclePublications, 'draft');
+      $('#trackSupplyType').innerHTML = selectOptions(vehicleSupplyTypes, '');
+      $('#trackInitialStatus').innerHTML = selectOptions(vehicleOrderStatuses, 'order_received');
+      $('#connectBtn').addEventListener('click', connect);
+      $('#adminToken').addEventListener('keydown', event => { if (event.key === 'Enter') connect(); });
+      $('#refreshBtn').addEventListener('click', refreshAll);
+      $('#logoutBtn').addEventListener('click', signOut);
+      $('#searchBtn').addEventListener('click', () => { state.page = 1; loadProducts().catch(error => message($('#appMessage'), error.message, 'error')); });
+      $('#productSearch').addEventListener('keydown', event => { if (event.key === 'Enter') $('#searchBtn').click(); });
+      $('#missingImageOnly').addEventListener('change', () => { state.page = 1; loadProducts().catch(error => message($('#appMessage'), error.message, 'error')); });
+      $('#outOfStockOnly').addEventListener('change', () => { state.page = 1; loadProducts().catch(error => message($('#appMessage'), error.message, 'error')); });
+      $('#previousPage').addEventListener('click', () => { state.page -= 1; loadProducts().catch(error => message($('#appMessage'), error.message, 'error')); });
+      $('#nextPage').addEventListener('click', () => { state.page += 1; loadProducts().catch(error => message($('#appMessage'), error.message, 'error')); });
+      $('#productsBody').addEventListener('click', event => {
+        const row = event.target.closest('tr[data-id]');
+        if (!row) return;
+        const product = state.products.find(item => item._id === row.dataset.id);
+        if (event.target.closest('[data-action="save"]')) saveProduct(row);
+        if (event.target.closest('[data-action="details"]') && product) editProductDetails(product);
+        if (event.target.closest('[data-action="image"]') && product) searchImages(product);
+      });
+      document.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => {
+        document.querySelectorAll('[data-tab]').forEach(item => item.classList.toggle('active', item === button));
+        ['inventory', 'orders', 'vehicles', 'vehicleTracking', 'enquiries', 'alerts'].forEach(tab => {
+          $(`#${tab}Tab`).classList.toggle('hidden', button.dataset.tab !== tab);
+        });
+        if (button.dataset.tab === 'orders') loadOrders().catch(error => message($('#appMessage'), error.message, 'error'));
+        if (button.dataset.tab === 'vehicles') loadVehicles().catch(error => message($('#appMessage'), error.message, 'error'));
+        if (button.dataset.tab === 'vehicleTracking') loadVehicleOrders().catch(error => message($('#appMessage'), error.message, 'error'));
+        if (button.dataset.tab === 'enquiries') loadEnquiries().catch(error => message($('#appMessage'), error.message, 'error'));
+        if (button.dataset.tab === 'alerts') loadAlerts().catch(error => message($('#appMessage'), error.message, 'error'));
+      }));
+      $('#ordersSearchBtn').addEventListener('click', () => loadOrders().catch(error => message($('#appMessage'), error.message, 'error')));
+      $('#orderStatus').addEventListener('change', () => loadOrders().catch(error => message($('#appMessage'), error.message, 'error')));
+      $('#vehicleSearchBtn').addEventListener('click', () => loadVehicles().catch(error => message($('#appMessage'), error.message, 'error')));
+      $('#vehicleSearch').addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); $('#vehicleSearchBtn').click(); } });
+      $('#vehiclePublicationFilter').addEventListener('change', () => loadVehicles().catch(error => message($('#appMessage'), error.message, 'error')));
+      $('#addVehicleBtn').addEventListener('click', () => openVehicleDialog(null));
+      $('#vehicleBody').addEventListener('click', event => {
+        const row = event.target.closest('tr[data-id]');
+        if (!row) return;
+        if (event.target.closest('[data-vehicle-action="save"]')) saveVehicleStatus(row);
+        if (event.target.closest('[data-vehicle-action="edit"]')) {
+          const vehicle = state.vehicles.find(item => item._id === row.dataset.id);
+          if (vehicle) openVehicleDialog(vehicle);
+        }
+      });
+      $('#vehicleForm').addEventListener('submit', saveVehicleForm);
+      $('#closeVehicleDialog').addEventListener('click', () => $('#vehicleDialog').close());
+      $('#vehicleOrderForm').addEventListener('submit', createVehicleOrder);
+      $('#vehicleOrdersRefreshBtn').addEventListener('click', () => loadVehicleOrders().catch(error => message($('#appMessage'), error.message, 'error')));
+      $('#vehicleOrderSearch').addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); $('#vehicleOrdersRefreshBtn').click(); } });
+      $('#vehicleOrdersBody').addEventListener('click', event => {
+        const row = event.target.closest('tr[data-tracking-id]');
+        if (row && event.target.closest('[data-track-action="save"]')) saveVehicleOrder(row);
+      });
+      $('#enquirySearchBtn').addEventListener('click', () => loadEnquiries().catch(error => message($('#appMessage'), error.message, 'error')));
+      $('#enquiryStatus').addEventListener('change', () => loadEnquiries().catch(error => message($('#appMessage'), error.message, 'error')));
+      $('#enquirySearch').addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); $('#enquirySearchBtn').click(); } });
+      $('#enquiriesBody').addEventListener('click', event => {
+        const row = event.target.closest('tr[data-enquiry-id]');
+        if (row && event.target.closest('[data-enquiry-action="save"]')) saveEnquiry(row);
+      });
+      $('#testAlertBtn').addEventListener('click', sendTestAlert);
+      $('#refreshAlertsBtn').addEventListener('click', () => loadAlerts().catch(error => message($('#appMessage'), error.message, 'error')));
+      $('#alertsBody').addEventListener('click', event => {
+        const row = event.target.closest('tr[data-alert-id]');
+        if (row && event.target.closest('[data-alert-action="retry"]')) retryAlert(row);
+      });
+      $('#stockImportBtn').addEventListener('click', () => importStock().catch(error => message($('#appMessage'), error.message, 'error')));
+      $('#stockTemplate').addEventListener('click', event => {
+        event.preventDefault();
+        const url = URL.createObjectURL(new Blob(['sku,stock\nINNI-RET-01,12\n'], { type: 'text/csv' }));
+        const link = document.createElement('a');
+        link.href = url; link.download = 'inventory-template.csv'; link.click(); URL.revokeObjectURL(url);
+      });
+      $('#closeImageDialog').addEventListener('click', () => $('#imageDialog').close());
+      $('#saveManualImage').addEventListener('click', () => saveImage($('#manualImageUrl').value.trim()));
+      $('#detailsForm').addEventListener('submit', event => { event.preventDefault(); saveProductDetails(); });
+      $('#closeDetailsDialog').addEventListener('click', () => $('#detailsDialog').close());
+    })();
+  </script>
+</body>
+</html>

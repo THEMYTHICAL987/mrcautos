@@ -1,0 +1,460 @@
+body.automotive-site {
+    --mrc-ink: #20231e;
+    --mrc-muted: #73766c;
+    --mrc-paper: #f3f2eb;
+    --mrc-card: #fffefa;
+    --mrc-green: #b6e94d;
+    --mrc-lime: #d7ff70;
+    --mrc-line: #dfdfd4;
+    --mrc-shadow: 0 22px 60px rgba(24, 31, 24, .12);
+    margin: 0;
+    background: var(--mrc-paper);
+    color: var(--mrc-ink);
+    font: 15px/1.55 Inter, Arial, sans-serif;
+}
+
+body.automotive-site.dark-mode {
+    --mrc-ink: #f1f0e9;
+    --mrc-muted: #a9aa9f;
+    --mrc-paper: #171a16;
+    --mrc-card: #22261f;
+    --mrc-green: #c5f267;
+    --mrc-lime: #d7ff70;
+    --mrc-line: #383d33;
+    --mrc-shadow: 0 22px 60px rgba(0, 0, 0, .32);
+}
+
+body.automotive-site > :not(#automotiveApp) { display: none !important; }
+#automotiveApp { min-height: 100vh; }
+#automotiveApp * { box-sizing: border-box; }
+#automotiveApp button, #automotiveApp input, #automotiveApp select { font: inherit; }
+#automotiveApp button, #automotiveApp a { -webkit-tap-highlight-color: transparent; }
+#automotiveApp a { color: inherit; text-decoration: none; }
+#automotiveApp button { color: inherit; }
+#automotiveApp .mrc-wrap { width: min(1200px, calc(100% - 40px)); margin: 0 auto; }
+#automotiveApp .mrc-announcement { padding: 8px 16px; background: #14251f; color: #eff8e9; text-align: center; font-size: 12px; letter-spacing: .04em; }
+#automotiveApp .mrc-announcement strong { color: var(--mrc-lime); }
+#automotiveApp .mrc-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--mrc-line); background: color-mix(in srgb, var(--mrc-card) 94%, transparent); backdrop-filter: blur(16px); }
+#automotiveApp .mrc-nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+#automotiveApp .mrc-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; letter-spacing: -.06em; white-space: nowrap; }
+#automotiveApp .mrc-brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px; color: #14251f; background: var(--mrc-lime); font-size: 16px; }
+#automotiveApp .mrc-links { display: flex; align-items: center; gap: 27px; color: var(--mrc-muted); font-size: 13px; font-weight: 600; }
+#automotiveApp .mrc-links a:hover, #automotiveApp .mrc-footer a:hover { color: var(--mrc-green); }
+#automotiveApp .mrc-actions { display: flex; align-items: center; gap: 9px; }
+#automotiveApp .mrc-icon-btn, #automotiveApp .mrc-menu-btn { display: inline-grid; position: relative; width: 42px; height: 42px; place-items: center; border: 1px solid var(--mrc-line); border-radius: 50%; background: var(--mrc-card); cursor: pointer; }
+#automotiveApp .mrc-count { position: absolute; top: -4px; right: -3px; display: grid; min-width: 18px; height: 18px; place-items: center; padding: 0 4px; border-radius: 10px; background: var(--mrc-green); color: #fff; font-size: 10px; }
+#automotiveApp .mrc-menu-btn { display: none; }
+#automotiveApp .mrc-hero { position: relative; display: grid; min-height: 500px; align-items: center; overflow: hidden; background: #172a23; color: white; }
+#automotiveApp .mrc-hero::before { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,25,20,.94) 0%, rgba(10,25,20,.79) 44%, rgba(10,25,20,.12) 100%), url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=85") center 58% / cover; content: ""; }
+#automotiveApp .mrc-hero-content { position: relative; z-index: 1; width: min(1200px, calc(100% - 40px)); margin: 0 auto; padding: 82px 0 108px; }
+#automotiveApp .mrc-eyebrow { color: var(--mrc-lime); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+#automotiveApp .mrc-hero h1 { max-width: 620px; margin: 15px 0; font-size: clamp(42px, 6vw, 72px); letter-spacing: -.055em; line-height: 1.02; }
+#automotiveApp .mrc-hero p { max-width: 480px; color: rgba(255,255,255,.77); }
+#automotiveApp .mrc-hero .mrc-btn { margin-top: 16px; }
+#automotiveApp .mrc-btn { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border: 1px solid transparent; border-radius: 7px; background: var(--mrc-green); color: white !important; cursor: pointer; font-weight: 700; }
+#automotiveApp .mrc-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+#automotiveApp .mrc-btn-quiet { border-color: var(--mrc-line); background: var(--mrc-card); color: var(--mrc-ink) !important; }
+#automotiveApp .mrc-search-panel { position: relative; z-index: 3; margin-top: -46px; padding: 18px; border: 1px solid var(--mrc-line); border-radius: 14px; background: var(--mrc-card); box-shadow: var(--mrc-shadow); }
+#automotiveApp .mrc-search-row { display: grid; grid-template-columns: minmax(200px, 1fr) 190px auto; gap: 10px; }
+#automotiveApp .mrc-control { width: 100%; min-height: 46px; padding: 0 13px; border: 1px solid var(--mrc-line); border-radius: 7px; outline: none; background: var(--mrc-card); color: var(--mrc-ink); }
+#automotiveApp .mrc-control:focus { border-color: var(--mrc-green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mrc-green) 15%, transparent); }
+#automotiveApp .mrc-suggestions { position: absolute; z-index: 8; top: calc(100% - 18px); left: 18px; width: min(560px, calc(100% - 36px)); overflow: hidden; border: 1px solid var(--mrc-line); border-radius: 8px; background: var(--mrc-card); box-shadow: var(--mrc-shadow); }
+#automotiveApp .mrc-suggestion { width: 100%; padding: 11px 14px; border: 0; border-bottom: 1px solid var(--mrc-line); background: transparent; color: var(--mrc-ink); cursor: pointer; text-align: left; }
+#automotiveApp .mrc-suggestion:hover { background: var(--mrc-paper); }
+#automotiveApp .mrc-trust { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; margin: 28px 0 72px; border: 1px solid var(--mrc-line); border-radius: 12px; overflow: hidden; background: var(--mrc-line); }
+#automotiveApp .mrc-trust-item { display: flex; min-height: 94px; align-items: center; gap: 12px; padding: 17px; background: var(--mrc-card); }
+#automotiveApp .mrc-trust-item i { color: var(--mrc-green); font-size: 20px; }
+#automotiveApp .mrc-trust-item strong { display: block; font-size: 12px; }
+#automotiveApp .mrc-trust-item span { display: block; color: var(--mrc-muted); font-size: 11px; }
+#automotiveApp .mrc-section { margin: 0 auto 72px; }
+#automotiveApp .mrc-section-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+#automotiveApp .mrc-section h2 { margin: 5px 0 0; font-size: clamp(26px, 4vw, 36px); letter-spacing: -.045em; }
+#automotiveApp .mrc-section-head p { margin: 0; color: var(--mrc-muted); }
+#automotiveApp .mrc-brands { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
+#automotiveApp .mrc-brand-tile { display: grid; min-height: 82px; place-items: center; padding: 12px; border: 1px solid var(--mrc-line); border-radius: 10px; background: var(--mrc-card); color: var(--mrc-ink); cursor: pointer; font-size: 12px; font-weight: 800; transition: .2s ease; }
+#automotiveApp .mrc-brand-tile:hover { border-color: var(--mrc-green); color: var(--mrc-green); transform: translateY(-3px); }
+#automotiveApp .mrc-categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+#automotiveApp .mrc-category { min-height: 158px; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; border: 1px solid var(--mrc-line); border-radius: 11px; background: var(--mrc-card); cursor: pointer; }
+#automotiveApp .mrc-category i { color: var(--mrc-green); font-size: 22px; }
+#automotiveApp .mrc-category strong { font-size: 15px; }
+#automotiveApp .mrc-category span { color: var(--mrc-muted); font-size: 12px; }
+#automotiveApp .mrc-catalog-layout { display: grid; grid-template-columns: 248px 1fr; gap: 28px; align-items: start; }
+#automotiveApp .mrc-filters { position: sticky; top: 94px; padding: 18px; border: 1px solid var(--mrc-line); border-radius: 11px; background: var(--mrc-card); }
+#automotiveApp .mrc-filter-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; font-weight: 800; }
+#automotiveApp .mrc-filter { margin-top: 12px; }
+#automotiveApp .mrc-filter label { display: block; margin-bottom: 6px; color: var(--mrc-muted); font-size: 11px; font-weight: 700; }
+#automotiveApp .mrc-range { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+#automotiveApp .mrc-checkline { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; }
+#automotiveApp .mrc-catalog-tools { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; }
+#automotiveApp .mrc-catalog-count { color: var(--mrc-muted); font-size: 12px; }
+#automotiveApp .mrc-vehicle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+#automotiveApp .mrc-vehicle-card { min-width: 0; overflow: hidden; border: 1px solid var(--mrc-line); border-radius: 11px; background: var(--mrc-card); }
+#automotiveApp .mrc-vehicle-image { position: relative; height: 195px; display: grid; place-items: center; overflow: hidden; background: linear-gradient(135deg, #dae8df, #f1f5ee); }
+#automotiveApp .mrc-vehicle-image img { width: 100%; height: 100%; object-fit: cover; }
+#automotiveApp .mrc-vehicle-badge { position: absolute; top: 12px; left: 12px; padding: 5px 8px; border-radius: 4px; background: var(--mrc-lime); color: #1d2b24; font-size: 9px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+#automotiveApp .mrc-vehicle-actions { position: absolute; top: 9px; right: 9px; display: flex; gap: 6px; }
+#automotiveApp .mrc-vehicle-actions button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--mrc-card); cursor: pointer; }
+#automotiveApp .mrc-vehicle-info { padding: 16px; }
+#automotiveApp .mrc-vehicle-info h3 { margin: 2px 0; font-size: 17px; letter-spacing: -.02em; }
+#automotiveApp .mrc-vehicle-sub { color: var(--mrc-muted); font-size: 11px; }
+#automotiveApp .mrc-price { margin: 13px 0 10px; font-size: 19px; font-weight: 800; }
+#automotiveApp .mrc-specs { display: flex; flex-wrap: wrap; gap: 7px 12px; padding: 10px 0; border-top: 1px solid var(--mrc-line); color: var(--mrc-muted); font-size: 10px; }
+#automotiveApp .mrc-specs span { display: inline-flex; align-items: center; gap: 5px; }
+#automotiveApp .mrc-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 5px; }
+#automotiveApp .mrc-card-footer .mrc-btn { min-height: 38px; padding: 0 12px; font-size: 11px; }
+#automotiveApp .mrc-empty { grid-column: 1 / -1; padding: 46px 24px; border: 1px dashed var(--mrc-line); border-radius: 11px; background: var(--mrc-card); text-align: center; }
+#automotiveApp .mrc-empty i { color: var(--mrc-green); font-size: 27px; }
+#automotiveApp .mrc-empty h3 { margin: 12px 0 6px; font-size: 20px; }
+#automotiveApp .mrc-empty p { max-width: 450px; margin: 0 auto; color: var(--mrc-muted); font-size: 13px; }
+#automotiveApp .mrc-empty-status { display: inline-block; margin-top: 14px; padding: 5px 9px; border-radius: 4px; background: #f4edce; color: #64551e; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+#automotiveApp .mrc-finder { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr auto; gap: 10px; align-items: end; padding: 22px; border-radius: 12px; background: #14251f; color: white; }
+#automotiveApp .mrc-finder h2 { grid-column: 1 / -1; margin: 0 0 6px; font-size: 25px; }
+#automotiveApp .mrc-finder label { display: block; margin-bottom: 5px; color: #bdcbc3; font-size: 10px; }
+#automotiveApp .mrc-finder .mrc-control { border-color: #43574d; background: #1e332b; color: white; }
+#automotiveApp .mrc-footer { padding: 36px 0; border-top: 1px solid var(--mrc-line); color: var(--mrc-muted); font-size: 12px; }
+#automotiveApp .mrc-footer-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+#automotiveApp .mrc-disclaimer { margin-top: 12px; color: var(--mrc-muted); font-size: 10px; }
+#automotiveApp .mrc-modal-backdrop { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: 18px; background: rgba(9, 20, 16, .68); }
+#automotiveApp .mrc-modal { position: relative; width: min(620px, 100%); max-height: 90vh; overflow: auto; padding: 24px; border-radius: 12px; background: var(--mrc-card); color: var(--mrc-ink); }
+#automotiveApp .mrc-modal h2 { margin: 0 0 7px; font-size: 25px; }
+#automotiveApp .mrc-modal p { margin: 0 0 18px; color: var(--mrc-muted); font-size: 12px; }
+#automotiveApp .mrc-modal-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border: 1px solid var(--mrc-line); border-radius: 50%; background: var(--mrc-card); cursor: pointer; }
+#automotiveApp .mrc-compare-wrap { overflow-x: auto; }
+#automotiveApp .mrc-compare-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+#automotiveApp .mrc-compare-table th, #automotiveApp .mrc-compare-table td { min-width: 130px; padding: 11px; border: 1px solid var(--mrc-line); text-align: left; vertical-align: top; }
+#automotiveApp .mrc-compare-table th:first-child { min-width: 115px; }
+#automotiveApp .mrc-compare-table .mrc-different { background: color-mix(in srgb, var(--mrc-lime) 28%, var(--mrc-card)); font-weight: 800; }
+#automotiveApp .mrc-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#automotiveApp .mrc-form-grid label { display: block; margin-bottom: 5px; color: var(--mrc-muted); font-size: 11px; }
+#automotiveApp .mrc-form-grid .mrc-control { margin-bottom: 10px; }
+#automotiveApp .mrc-form-grid .mrc-wide { grid-column: 1 / -1; }
+#automotiveApp .mrc-toast { position: fixed; right: 20px; bottom: 20px; z-index: 70; max-width: 360px; padding: 13px 16px; border-radius: 8px; background: #14251f; color: white; box-shadow: var(--mrc-shadow); font-size: 12px; }
+#automotiveApp [hidden] { display: none !important; }
+
+@media (max-width: 900px) {
+    #automotiveApp .mrc-links { gap: 15px; }
+    #automotiveApp .mrc-brands { grid-template-columns: repeat(4, 1fr); }
+    #automotiveApp .mrc-trust { grid-template-columns: repeat(3, 1fr); }
+    #automotiveApp .mrc-trust-item:nth-child(n+4) { display: none; }
+    #automotiveApp .mrc-finder { grid-template-columns: repeat(2, 1fr); }
+    #automotiveApp .mrc-finder h2 { grid-column: 1 / -1; }
+}
+@media (max-width: 650px) {
+    #automotiveApp .mrc-wrap { width: min(100% - 28px, 1200px); }
+    #automotiveApp .mrc-nav { min-height: 64px; }
+    #automotiveApp .mrc-links { position: absolute; top: 64px; right: 14px; left: 14px; display: none; padding: 10px; border: 1px solid var(--mrc-line); border-radius: 9px; background: var(--mrc-card); box-shadow: var(--mrc-shadow); }
+    #automotiveApp .mrc-links.is-open { display: grid; gap: 0; }
+    #automotiveApp .mrc-links a { padding: 12px; }
+    #automotiveApp .mrc-menu-btn { display: inline-grid; }
+    #automotiveApp .mrc-actions { gap: 6px; }
+    #automotiveApp .mrc-icon-btn, #automotiveApp .mrc-menu-btn { width: 38px; height: 38px; }
+    #automotiveApp .mrc-hero { min-height: 430px; }
+    #automotiveApp .mrc-hero::before { background-position: 63% center; }
+    #automotiveApp .mrc-hero-content { width: min(100% - 28px, 1200px); padding: 64px 0 76px; }
+    #automotiveApp .mrc-hero h1 { max-width: 440px; font-size: 48px; }
+    #automotiveApp .mrc-search-panel { padding: 12px; }
+    #automotiveApp .mrc-search-row { grid-template-columns: 1fr; }
+    #automotiveApp .mrc-trust { grid-template-columns: repeat(2, 1fr); margin: 22px 0 56px; }
+    #automotiveApp .mrc-trust-item { min-height: 78px; padding: 12px; }
+    #automotiveApp .mrc-trust-item:nth-child(3) { display: none; }
+    #automotiveApp .mrc-section { margin-bottom: 56px; }
+    #automotiveApp .mrc-section-head { align-items: start; flex-direction: column; }
+    #automotiveApp .mrc-brands { grid-template-columns: repeat(2, 1fr); }
+    #automotiveApp .mrc-categories { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    #automotiveApp .mrc-category { min-height: 135px; padding: 14px; }
+    #automotiveApp .mrc-catalog-layout { grid-template-columns: 1fr; }
+    #automotiveApp .mrc-filters { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+    #automotiveApp .mrc-filter-title { grid-column: 1 / -1; }
+    #automotiveApp .mrc-vehicle-grid { grid-template-columns: 1fr; }
+    #automotiveApp .mrc-catalog-tools { align-items: start; flex-direction: column; }
+    #automotiveApp .mrc-finder { grid-template-columns: 1fr; padding: 18px; }
+    #automotiveApp .mrc-finder h2 { grid-column: auto; }
+    #automotiveApp .mrc-form-grid { grid-template-columns: 1fr; }
+    #automotiveApp .mrc-form-grid .mrc-wide { grid-column: auto; }
+    #automotiveApp .mrc-footer-row { align-items: start; flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #automotiveApp *, #automotiveApp *::before, #automotiveApp *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+#automotiveApp { background: var(--mrc-paper); }
+#automotiveApp .mrc-announcement { background: #20251f; font-size: 11px; letter-spacing: .055em; }
+#automotiveApp .mrc-header { border-color: var(--mrc-line); }
+#automotiveApp .mrc-nav { min-height: 82px; }
+#automotiveApp .mrc-brand { gap: 12px; font-size: 19px; letter-spacing: -.045em; }
+#automotiveApp .mrc-brand-mark { width: 38px; height: 38px; border-radius: 9px 9px 9px 2px; background: var(--mrc-green); box-shadow: 3px 3px 0 #20251f; }
+#automotiveApp .mrc-links { gap: 30px; color: var(--mrc-ink); font-size: 12px; }
+#automotiveApp .mrc-links a { transition: color .18s ease; }
+#automotiveApp .mrc-links a:hover, #automotiveApp .mrc-footer a:hover { color: #638c1b; }
+#automotiveApp .mrc-icon-btn, #automotiveApp .mrc-menu-btn { border-radius: 11px; transition: border-color .18s ease, transform .18s ease, background .18s ease; }
+#automotiveApp .mrc-icon-btn:hover, #automotiveApp .mrc-menu-btn:hover { border-color: var(--mrc-green); transform: translateY(-2px); }
+#automotiveApp .mrc-count { background: var(--mrc-green); color: #20251f; font-weight: 800; }
+#automotiveApp .mrc-hero { min-height: 570px; background: #20251f; }
+#automotiveApp .mrc-hero::before {
+    background:
+        linear-gradient(90deg, rgba(19, 24, 20, .94) 0%, rgba(19, 24, 20, .76) 42%, rgba(19, 24, 20, .12) 100%),
+        linear-gradient(0deg, rgba(19, 24, 20, .25), transparent 45%),
+        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=85") center 58% / cover;
+}
+#automotiveApp .mrc-hero-content { padding: 92px 0 126px; }
+#automotiveApp .mrc-eyebrow { font-size: 10px; letter-spacing: .2em; }
+#automotiveApp .mrc-hero h1 { max-width: 700px; font-family: "Playfair Display", Georgia, serif; font-size: clamp(48px, 7vw, 82px); font-weight: 500; letter-spacing: -.055em; line-height: .98; }
+#automotiveApp .mrc-hero p { max-width: 490px; font-size: 15px; line-height: 1.8; }
+#automotiveApp .mrc-btn { min-height: 48px; border-radius: 5px; background: var(--mrc-green); color: #20251f !important; font-size: 12px; font-weight: 800; letter-spacing: .01em; transition: filter .18s ease, transform .18s ease; }
+#automotiveApp .mrc-btn:hover { filter: brightness(1.04); transform: translateY(-2px); }
+#automotiveApp .mrc-btn-quiet { border: 1px solid var(--mrc-line); background: var(--mrc-card); color: var(--mrc-ink) !important; }
+#automotiveApp .mrc-search-panel { margin-top: -52px; padding: 17px; border-radius: 8px; box-shadow: 0 20px 55px rgba(14, 21, 15, .16); }
+#automotiveApp .mrc-search-row { gap: 9px; }
+#automotiveApp .mrc-control { min-height: 48px; border-radius: 5px; font-size: 12px; }
+#automotiveApp .mrc-control::placeholder { color: #92958a; }
+#automotiveApp .mrc-trust { gap: 0; margin: 28px 0 86px; border-radius: 8px; }
+#automotiveApp .mrc-trust-item { min-height: 88px; padding: 15px; }
+#automotiveApp .mrc-trust-item i { color: #779e2b; }
+#automotiveApp .mrc-trust-item strong { font-size: 11px; }
+#automotiveApp .mrc-trust-item span { font-size: 10px; }
+#automotiveApp .mrc-section { margin-bottom: 86px; }
+#automotiveApp .mrc-section-head { margin-bottom: 25px; }
+#automotiveApp .mrc-section .mrc-eyebrow { color: #718e38; }
+#automotiveApp .mrc-section h2 { font-family: "Playfair Display", Georgia, serif; font-size: clamp(30px, 4vw, 43px); font-weight: 500; letter-spacing: -.035em; }
+#automotiveApp .mrc-section-head p { font-size: 12px; }
+#automotiveApp .mrc-brands { grid-template-columns: repeat(7, 1fr); gap: 9px; }
+#automotiveApp .mrc-brand-tile { min-height: 72px; border-radius: 5px; background: transparent; font-size: 11px; letter-spacing: .03em; }
+#automotiveApp .mrc-brand-tile:hover { border-color: var(--mrc-green); background: var(--mrc-card); color: var(--mrc-ink); }
+#automotiveApp .mrc-category { min-height: 174px; padding: 20px; border-radius: 6px; background: var(--mrc-card); transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; text-align: left; }
+#automotiveApp .mrc-category:hover { transform: translateY(-4px); border-color: var(--mrc-green); box-shadow: var(--mrc-shadow); }
+#automotiveApp .mrc-category > i { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--mrc-green) 28%, var(--mrc-card)); color: #506d22; }
+#automotiveApp .mrc-category span i { display: inline; width: auto; height: auto; background: transparent; color: inherit; font-size: 10px; }
+#automotiveApp .mrc-category strong { font-size: 14px; }
+#automotiveApp .mrc-category span { font-size: 11px; }
+#automotiveApp #inventory { padding-top: 6px; }
+#automotiveApp .mrc-catalog-layout { grid-template-columns: 252px 1fr; gap: 24px; }
+#automotiveApp .mrc-filters { padding: 18px; border-radius: 6px; }
+#automotiveApp .mrc-filter-title { font-size: 12px; }
+#automotiveApp .mrc-filter label { font-size: 10px; letter-spacing: .015em; }
+#automotiveApp .mrc-catalog-count { font-size: 11px; }
+#automotiveApp .mrc-vehicle-grid { gap: 18px; }
+#automotiveApp .mrc-vehicle-card { border-radius: 7px; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+#automotiveApp .mrc-vehicle-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--mrc-green) 70%, var(--mrc-line)); box-shadow: var(--mrc-shadow); }
+#automotiveApp .mrc-vehicle-image { height: 225px; background: linear-gradient(135deg, #e1e2d7, #f8f7f1); }
+#automotiveApp .mrc-vehicle-image img { transition: transform .5s ease; }
+#automotiveApp .mrc-vehicle-card:hover .mrc-vehicle-image img { transform: scale(1.035); }
+#automotiveApp .mrc-vehicle-badge { border-radius: 3px; background: var(--mrc-green); color: #20251f; font-size: 8px; }
+#automotiveApp .mrc-vehicle-actions button { box-shadow: 0 4px 12px rgba(20, 30, 20, .12); }
+#automotiveApp .mrc-vehicle-info { padding: 19px; }
+#automotiveApp .mrc-vehicle-info h3 { margin-top: 4px; font-size: 18px; }
+#automotiveApp .mrc-vehicle-sub { font-size: 10px; }
+#automotiveApp .mrc-price { margin: 15px 0 11px; font-size: 20px; }
+#automotiveApp .mrc-specs { gap: 8px 13px; font-size: 10px; }
+#automotiveApp .mrc-card-footer .mrc-btn { min-height: 39px; border-radius: 4px; font-size: 10px; }
+#automotiveApp .mrc-empty { padding: 54px 24px; border-radius: 7px; }
+#automotiveApp .mrc-empty-status { border-radius: 3px; background: color-mix(in srgb, var(--mrc-green) 28%, var(--mrc-card)); color: var(--mrc-ink); }
+#automotiveApp .mrc-finder { gap: 12px; padding: 28px; border-radius: 7px; background: #20251f; }
+#automotiveApp .mrc-finder h2 { font-family: "Playfair Display", Georgia, serif; font-size: 30px; font-weight: 500; }
+#automotiveApp .mrc-finder .mrc-control { border-radius: 4px; }
+#automotiveApp .mrc-footer { padding: 42px 0; }
+#automotiveApp .mrc-disclaimer { max-width: 900px; font-size: 10px; line-height: 1.7; }
+#automotiveApp .mrc-track-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 12px; padding: 18px; border: 1px solid var(--mrc-line); border-radius: 7px; background: var(--mrc-card); }
+#automotiveApp .mrc-track-form label { display: block; margin: 0 0 6px; color: var(--mrc-muted); font-size: 11px; font-weight: 700; }
+#automotiveApp .mrc-track-form .mrc-btn { white-space: nowrap; }
+#automotiveApp .mrc-track-note, #automotiveApp .mrc-track-updated { color: var(--mrc-muted); font-size: 10px; }
+#automotiveApp .mrc-track-result { margin-top: 14px; }
+#automotiveApp .mrc-track-message, #automotiveApp .mrc-track-card { padding: 18px; border: 1px solid var(--mrc-line); border-radius: 7px; background: var(--mrc-card); }
+#automotiveApp .mrc-track-error { border-color: #dbb2a7; color: #983d30; }
+#automotiveApp .mrc-track-summary { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+#automotiveApp .mrc-track-label { color: var(--mrc-muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+#automotiveApp .mrc-track-summary h3 { margin: 4px 0 0; font-size: 18px; }
+#automotiveApp .mrc-track-status { padding: 6px 9px; border-radius: 4px; background: color-mix(in srgb, var(--mrc-green) 38%, var(--mrc-card)); font-size: 11px; font-weight: 800; }
+#automotiveApp .mrc-track-current, #automotiveApp .mrc-track-eta { margin: 14px 0; font-size: 12px; }
+#automotiveApp .mrc-track-timeline { display: grid; gap: 0; margin: 18px 0; padding: 0; list-style: none; }
+#automotiveApp .mrc-track-timeline li { position: relative; margin-left: 6px; padding: 0 0 18px 20px; border-left: 1px solid var(--mrc-line); font-size: 12px; }
+#automotiveApp .mrc-track-timeline li:last-child { padding-bottom: 0; border-left-color: transparent; }
+#automotiveApp .mrc-track-timeline li::before { position: absolute; top: 3px; left: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--mrc-green); content: ""; }
+#automotiveApp .mrc-track-timeline time { float: right; color: var(--mrc-muted); font-size: 10px; }
+#automotiveApp .mrc-track-timeline p { margin: 5px 0 0; color: var(--mrc-muted); }
+#automotiveApp .mrc-track-updated { margin: 0; }
+#automotiveApp .mrc-consent { display: flex; align-items: start; gap: 8px; color: var(--mrc-muted); font-size: 11px; line-height: 1.5; }
+#automotiveApp .mrc-consent input { width: auto; min-height: 0; margin-top: 3px; accent-color: #779e2b; }
+#automotiveApp .mrc-modal { border: 1px solid var(--mrc-line); border-radius: 8px; box-shadow: var(--mrc-shadow); }
+#automotiveApp .mrc-modal h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; }
+#automotiveApp .mrc-modal-close { border-radius: 6px; }
+#automotiveApp .mrc-toast { border: 1px solid rgba(255,255,255,.1); border-radius: 5px; background: #20251f; }
+#automotiveApp button:focus-visible, #automotiveApp a:focus-visible, #automotiveApp input:focus-visible, #automotiveApp select:focus-visible, #automotiveApp textarea:focus-visible { outline: 3px solid color-mix(in srgb, #779e2b 55%, transparent); outline-offset: 2px; }
+
+body.automotive-site.dark-mode #automotiveApp .mrc-announcement,
+body.automotive-site.dark-mode #automotiveApp .mrc-finder { background: #10130f; }
+body.automotive-site.dark-mode #automotiveApp .mrc-links a:hover,
+body.automotive-site.dark-mode #automotiveApp .mrc-footer a:hover,
+body.automotive-site.dark-mode #automotiveApp .mrc-section .mrc-eyebrow { color: var(--mrc-green); }
+body.automotive-site.dark-mode #automotiveApp .mrc-category i { color: var(--mrc-green); }
+
+@media (max-width: 900px) {
+    #automotiveApp .mrc-brands { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 650px) {
+    #automotiveApp .mrc-nav { min-height: 64px; }
+    #automotiveApp .mrc-links { top: 64px; }
+    #automotiveApp .mrc-hero { min-height: 470px; }
+    #automotiveApp .mrc-hero-content { padding: 65px 0 88px; }
+    #automotiveApp .mrc-hero h1 { max-width: 390px; font-size: clamp(43px, 12vw, 58px); }
+    #automotiveApp .mrc-hero p { max-width: 370px; font-size: 13px; }
+    #automotiveApp .mrc-trust { margin-bottom: 64px; }
+    #automotiveApp .mrc-section { margin-bottom: 64px; }
+    #automotiveApp .mrc-section h2 { font-size: 34px; }
+    #automotiveApp .mrc-category { min-height: 145px; }
+    #automotiveApp .mrc-catalog-layout { grid-template-columns: 1fr; }
+    #automotiveApp .mrc-vehicle-image { height: 215px; }
+    #automotiveApp .mrc-finder { padding: 21px; }
+    #automotiveApp .mrc-track-form { grid-template-columns: 1fr; }
+    #automotiveApp .mrc-track-form .mrc-btn { width: 100%; }
+}
+
+body.automotive-site {
+    --mrc-ink: #1c2824;
+    --mrc-muted: #64716b;
+    --mrc-paper: #f7f8f6;
+    --mrc-card: #ffffff;
+    --mrc-green: #1c7655;
+    --mrc-lime: #e6f1e8;
+    --mrc-line: #e0e7e2;
+    --mrc-shadow: 0 18px 48px rgba(20, 42, 33, .11);
+}
+
+body.automotive-site.dark-mode {
+    --mrc-ink: #edf4ef;
+    --mrc-muted: #aab7b0;
+    --mrc-paper: #141a17;
+    --mrc-card: #202923;
+    --mrc-green: #78c4a0;
+    --mrc-lime: #294537;
+    --mrc-line: #39453e;
+}
+
+#automotiveApp .mrc-announcement { background: #15362a; }
+#automotiveApp .mrc-nav { min-height: 74px; }
+#automotiveApp .mrc-brand-mark { background: #dcece1; box-shadow: none; color: #15362a; }
+#automotiveApp .mrc-links a:hover, #automotiveApp .mrc-footer a:hover { color: var(--mrc-green); }
+#automotiveApp .mrc-whatsapp-link {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 14px;
+    border-radius: 6px;
+    background: #1f7a58;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+}
+#automotiveApp .mrc-whatsapp-link:hover, #automotiveApp .mrc-card-whatsapp:hover { background: #176345; }
+#automotiveApp .mrc-hero { min-height: 560px; }
+#automotiveApp .mrc-hero::before {
+    background:
+        linear-gradient(90deg, rgba(13, 30, 23, .91) 0%, rgba(13, 30, 23, .68) 46%, rgba(13, 30, 23, .1) 100%),
+        linear-gradient(0deg, rgba(13, 30, 23, .16), transparent 50%),
+        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=85") center 58% / cover;
+}
+#automotiveApp .mrc-hero .mrc-eyebrow { color: #c7e4d1; }
+#automotiveApp .mrc-hero h1 { max-width: 660px; font-size: clamp(44px, 6.5vw, 76px); }
+#automotiveApp .mrc-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 21px; }
+#automotiveApp .mrc-hero-actions .mrc-btn { margin-top: 0; }
+#automotiveApp .mrc-btn { background: #1f7655; color: #fff !important; }
+#automotiveApp .mrc-btn:hover { background: #185f45; filter: none; }
+#automotiveApp .mrc-btn-quiet { background: var(--mrc-card); color: var(--mrc-ink) !important; }
+#automotiveApp .mrc-btn-quiet:hover { background: var(--mrc-paper); }
+#automotiveApp .mrc-btn-outline { border-color: rgba(255,255,255,.55); background: rgba(255,255,255,.08); color: #fff !important; }
+#automotiveApp .mrc-btn-outline:hover { background: rgba(255,255,255,.18); }
+#automotiveApp .mrc-trust { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 70px; }
+#automotiveApp .mrc-trust-item { min-height: 86px; }
+#automotiveApp .mrc-trust-item i { color: var(--mrc-green); }
+#automotiveApp .mrc-brand-tile { min-height: 74px; border-radius: 7px; color: var(--mrc-ink); }
+#automotiveApp .mrc-brand-help { align-content: center; gap: 5px; color: var(--mrc-muted); font-weight: 600; text-align: center; }
+#automotiveApp .mrc-brand-help span { color: var(--mrc-green); font-size: 11px; font-weight: 800; }
+#automotiveApp .mrc-vehicle-card { border-radius: 8px; box-shadow: 0 3px 14px rgba(20, 42, 33, .035); transition: transform .2s ease, box-shadow .2s ease; }
+#automotiveApp .mrc-vehicle-card:hover { transform: translateY(-3px); box-shadow: var(--mrc-shadow); }
+#automotiveApp .mrc-vehicle-image { height: 220px; background: #edf2ee; }
+#automotiveApp .mrc-vehicle-badge { max-width: calc(100% - 76px); overflow: hidden; background: #fff; color: #254637; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+#automotiveApp .mrc-video-badge { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px; border-radius: 4px; background: rgba(20, 30, 25, .82); color: #fff; font-size: 10px; font-weight: 700; }
+#automotiveApp .mrc-vehicle-info h3 { min-height: 28px; }
+#automotiveApp .mrc-price { margin: 10px 0 4px; }
+#automotiveApp .mrc-availability-note { color: var(--mrc-muted); font-size: 10px; }
+#automotiveApp .mrc-specs { min-height: 44px; margin-top: 11px; }
+#automotiveApp .mrc-card-footer { justify-content: stretch; }
+#automotiveApp .mrc-card-footer .mrc-btn { flex: 1; min-height: 41px; }
+#automotiveApp .mrc-card-footer .mrc-card-whatsapp, #automotiveApp .mrc-detail-actions .mrc-card-whatsapp { background: #1f7655; color: white !important; }
+#automotiveApp .mrc-card-footer .mrc-btn-quiet { border: 1px solid var(--mrc-line); }
+#automotiveApp .mrc-price small { display: inline-block; margin-left: 5px; color: var(--mrc-green); font-size: 9px; font-weight: 800; text-transform: uppercase; }
+#automotiveApp .mrc-vehicle-flags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+#automotiveApp .mrc-rhd-badge, #automotiveApp .mrc-source-badge { display: inline-flex; align-items: center; padding: 5px 8px; border-radius: 4px; font-size: 9px; font-weight: 800; letter-spacing: .03em; }
+#automotiveApp .mrc-rhd-badge { background: #f3e7b5; color: #594610; }
+#automotiveApp .mrc-source-badge { background: #e8efea; color: #315343; }
+#automotiveApp .mrc-pricing-scope { color: var(--mrc-muted); font-size: 10px; line-height: 1.5; }
+#automotiveApp .mrc-order-progress { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 20px 0; padding: 0; list-style: none; }
+#automotiveApp .mrc-order-progress li { position: relative; padding-top: 19px; color: var(--mrc-muted); font-size: 10px; line-height: 1.4; }
+#automotiveApp .mrc-order-progress li::before { position: absolute; top: 0; left: 0; width: 10px; height: 10px; border: 2px solid var(--mrc-line); border-radius: 50%; background: var(--mrc-card); content: ""; }
+#automotiveApp .mrc-order-progress li.is-complete { color: var(--mrc-green); font-weight: 700; }
+#automotiveApp .mrc-order-progress li.is-complete::before { border-color: var(--mrc-green); background: var(--mrc-green); }
+#automotiveApp .mrc-order-progress li.is-current { color: var(--mrc-ink); }
+#automotiveApp .mrc-order-progress li.is-current::before { box-shadow: 0 0 0 3px color-mix(in srgb, var(--mrc-green) 22%, transparent); }
+#automotiveApp .mrc-support-panel { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; padding: clamp(24px, 4vw, 48px); border: 1px solid var(--mrc-line); border-radius: 9px; background: var(--mrc-card); }
+#automotiveApp .mrc-support-copy h2 { max-width: 490px; margin: 10px 0; font-family: "Playfair Display", Georgia, serif; font-size: clamp(30px, 4vw, 42px); font-weight: 500; line-height: 1.12; }
+#automotiveApp .mrc-support-copy p { max-width: 520px; margin: 0 0 19px; color: var(--mrc-muted); font-size: 13px; line-height: 1.8; }
+#automotiveApp .mrc-support-list { display: grid; align-content: center; gap: 17px; }
+#automotiveApp .mrc-support-list > div { display: flex; gap: 12px; align-items: flex-start; color: var(--mrc-green); }
+#automotiveApp .mrc-support-list i { margin-top: 4px; font-size: 17px; }
+#automotiveApp .mrc-support-list span { color: var(--mrc-muted); font-size: 11px; line-height: 1.6; }
+#automotiveApp .mrc-support-list strong { display: block; margin-bottom: 2px; color: var(--mrc-ink); font-size: 12px; }
+#automotiveApp .mrc-finder { background: #183c2e; }
+#automotiveApp .mrc-detail-video { margin: 0 0 18px; }
+#automotiveApp .mrc-detail-video h3, #automotiveApp .mrc-detail-features h3 { margin: 0 0 8px; font-size: 15px; }
+#automotiveApp .mrc-detail-video video { display: block; width: 100%; max-height: 360px; border-radius: 7px; background: #101512; }
+#automotiveApp .mrc-detail-price { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 18px !important; font-weight: 800; }
+#automotiveApp .mrc-detail-price span { color: var(--mrc-muted); font-size: 11px; font-weight: 600; }
+#automotiveApp .mrc-verification { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+#automotiveApp .mrc-verification span { padding: 5px 8px; border-radius: 4px; background: var(--mrc-lime); color: var(--mrc-ink); font-size: 10px; font-weight: 700; }
+#automotiveApp .mrc-detail-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 15px 0; }
+#automotiveApp .mrc-detail-specs > div { padding: 10px; border: 1px solid var(--mrc-line); border-radius: 5px; }
+#automotiveApp .mrc-detail-specs span { display: block; margin-bottom: 3px; color: var(--mrc-muted); font-size: 10px; }
+#automotiveApp .mrc-detail-specs strong { font-size: 12px; font-weight: 700; }
+#automotiveApp .mrc-detail-description, #automotiveApp .mrc-detail-features { color: var(--mrc-muted); font-size: 12px; line-height: 1.7; }
+#automotiveApp .mrc-detail-features ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; margin: 7px 0 0; padding-left: 18px; }
+#automotiveApp .mrc-detail-note { margin: 15px 0; padding: 12px; border-left: 3px solid var(--mrc-green); background: var(--mrc-paper); color: var(--mrc-muted); font-size: 11px; line-height: 1.6; }
+#automotiveApp .mrc-detail-note i { margin-right: 5px; color: var(--mrc-green); }
+#automotiveApp .mrc-detail-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+#automotiveApp .mrc-detail-actions .mrc-btn { flex: 1; min-width: 160px; }
+#automotiveApp .mrc-brand-help { display: flex; flex-direction: column; }
+#automotiveApp .mrc-search-panel { border-color: #e1e9e3; }
+#automotiveApp .mrc-modal-close { z-index: 3; background: var(--mrc-card); }
+#automotiveApp .mrc-filter { border-bottom-color: var(--mrc-line); }
+#automotiveApp .mrc-footer { background: var(--mrc-paper); }
+body.automotive-site.dark-mode #automotiveApp .mrc-announcement,
+body.automotive-site.dark-mode #automotiveApp .mrc-finder { background: #0e2018; }
+body.automotive-site.dark-mode #automotiveApp .mrc-brand-mark { background: #244737; color: #edf4ef; }
+
+@media (max-width: 900px) {
+    #automotiveApp .mrc-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #automotiveApp .mrc-trust-item:nth-child(n) { display: flex; }
+    #automotiveApp .mrc-support-panel { grid-template-columns: 1fr; gap: 22px; }
+}
+@media (max-width: 650px) {
+    #automotiveApp .mrc-nav { gap: 10px; }
+    #automotiveApp .mrc-actions { gap: 5px; }
+    #automotiveApp .mrc-whatsapp-link { width: 38px; min-height: 38px; padding: 0; }
+    #automotiveApp .mrc-whatsapp-link span { display: none; }
+    #automotiveApp .mrc-hero { min-height: 440px; }
+    #automotiveApp .mrc-hero-actions { align-items: stretch; flex-direction: column; max-width: 260px; }
+    #automotiveApp .mrc-hero-actions .mrc-btn { width: 100%; }
+    #automotiveApp .mrc-trust { grid-template-columns: 1fr 1fr; margin-bottom: 54px; }
+    #automotiveApp .mrc-trust-item:nth-child(n) { display: flex; }
+    #automotiveApp .mrc-support-panel { padding: 22px; }
+    #automotiveApp .mrc-detail-specs { grid-template-columns: 1fr 1fr; }
+    #automotiveApp .mrc-detail-actions { flex-direction: column; }
+}
+@media (max-width: 400px) {
+    #automotiveApp .mrc-icon-btn#mrcTheme { display: none; }
+    #automotiveApp .mrc-icon-btn, #automotiveApp .mrc-menu-btn, #automotiveApp .mrc-whatsapp-link { width: 34px; min-width: 34px; height: 34px; min-height: 34px; }
+    #automotiveApp .mrc-brand { gap: 7px; font-size: 16px; }
+    #automotiveApp .mrc-brand-mark { width: 32px; height: 32px; }
+    #automotiveApp .mrc-vehicle-image { height: 195px; }
+}
